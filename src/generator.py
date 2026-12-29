@@ -1,19 +1,15 @@
 """Étape 8 (Answer Generation) : génération de la réponse via Groq API et citations."""
 
-import os
 from typing import Dict, List
 
-from dotenv import load_dotenv
-from groq import Groq
+from langchain_core.messages import HumanMessage, SystemMessage
 
 from src.config import (
     DEFAULT_TOP_K,
     INSUFFICIENT_INFO_MSG,
-    LLM_MAX_TOKENS,
-    LLM_MODEL_NAME,
-    LLM_TEMPERATURE,
     SCORE_THRESHOLD,
 )
+from src.llm import Metrics, get_llm, invoke_llm
 from src.prompt_builder import SYSTEM_PROMPT, build_prompt
 from src.retriever import retrieve
 
@@ -42,6 +38,8 @@ def generate_answer(
     k: int = DEFAULT_TOP_K,
     score_threshold: float = SCORE_THRESHOLD,
     history: List[Dict] | None = None,
+    llm=None,
+    metrics: Metrics | None = None,
 ) -> Dict:
     """Génère une réponse sourcée à partir du corpus via le LLM Groq.
 
@@ -63,8 +61,6 @@ def generate_answer(
         - chunks (list[dict]) : tous les chunks Top-k récupérés (pour le mode diagnostic)
         - insufficient (bool) : True si la question est considérée hors corpus
     """
-    load_dotenv()
-
     if chunks is None:
         chunks = retrieve(question, k=k)
 
@@ -78,26 +74,14 @@ def generate_answer(
             "insufficient": True,
         }
 
-    api_key = os.getenv("GROQ_API_KEY", "").strip()
-    if not api_key or api_key == "votre_cle_api_groq_ici":
-        raise EnvironmentError(
-            "Clé GROQ_API_KEY absente ou non configurée. "
-            "Copiez .env.example vers .env et renseignez votre clé API Groq."
-        )
-
     user_prompt = build_prompt(question, relevant_chunks, history=history)
-    client = Groq(api_key=api_key)
-    response = client.chat.completions.create(
-        model=LLM_MODEL_NAME,
-        messages=[
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": user_prompt},
-        ],
-        temperature=LLM_TEMPERATURE,
-        max_tokens=LLM_MAX_TOKENS,
+    response = invoke_llm(
+        llm or get_llm(),
+        [SystemMessage(SYSTEM_PROMPT), HumanMessage(user_prompt)],
+        metrics,
+        "rag_classique",
     )
-
-    answer_text = (response.choices[0].message.content or "").strip()
+    answer_text = (response.content or "").strip()
 
     # Garde-fou 2 : si le LLM indique que l'information est insuffisante, ne pas inventer de sources
     normalized = answer_text.lower().strip(" .!\"'")
