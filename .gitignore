@@ -19,3 +19,7 @@ chroma_db/
 Thumbs.db
 .vscode/
 .idea/
+
+# Journaux de traces
+logs/
+.pytest_cache/
