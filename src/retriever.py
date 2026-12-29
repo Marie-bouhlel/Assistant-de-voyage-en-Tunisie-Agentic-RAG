@@ -1,5 +1,6 @@
 """Étape 6 (Retrieval) : recherche vectorielle Top-k avec scores de similarité cosinus."""
 
+from functools import lru_cache
 from pathlib import Path
 from typing import Dict, List
 
@@ -7,6 +8,12 @@ import chromadb
 
 from src.config import CHROMA_DIR, COLLECTION_NAME, DEFAULT_TOP_K
 from src.embedder import get_embedding_model
+
+
+@lru_cache(maxsize=2)
+def _get_client(path: str):
+    """Un seul client ChromaDB par dossier (évite de le recréer à chaque recherche)."""
+    return chromadb.PersistentClient(path=path)
 
 
 def retrieve(
@@ -37,7 +44,7 @@ def retrieve(
             "Exécutez d'abord l'indexation : python -m src.indexer"
         )
 
-    client = chromadb.PersistentClient(path=str(persist_path))
+    client = _get_client(str(persist_path))
     existing = [col.name for col in client.list_collections()]
     if collection_name not in existing:
         raise RuntimeError(
