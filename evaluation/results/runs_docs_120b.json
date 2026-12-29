@@ -1,0 +1,1018 @@
+{
+ "meta": {
+  "model": "openai/gpt-oss-120b",
+  "judge_model": "openai/gpt-oss-120b",
+  "agent_top_k": 6
+ },
+ "runs": {
+  "D1|classic": {
+   "answer": "Oui. Un ressortissant français n’a pas besoin de visa pour un séjour touristique de deux semaines (inférieur ou égal à trois mois), mais il doit obligatoirement présenter un passeport français en cours de validité :\n\n- Visa : non requis pour un séjour ≤ 3 mois [France_Diplomatie_Tunisie.pdf, p. 13].\n- Passeport : obligatoire et doit être valable pendant le séjour [France_Diplomatie_Tunisie.pdf, p. 13].",
+   "status": "ok",
+   "cited": [
+    "France_Diplomatie_Tunisie.pdf, p. 13"
+   ],
+   "invalid_citations": [],
+   "metrics": {
+    "llm_calls": 1,
+    "input_tokens": 1388,
+    "output_tokens": 184,
+    "total_tokens": 1572,
+    "wait_seconds": 0.0,
+    "steps": [
+     {
+      "step": "rag_classique",
+      "input_tokens": 1388,
+      "output_tokens": 184
+     }
+    ]
+   },
+   "latency_seconds": 10.92,
+   "wall_seconds": 10.92,
+   "observations": [
+    {
+     "tool": "rechercher_documents",
+     "status": "ok",
+     "args": {},
+     "content": "permettant d’entrer sur le territoire français. Les voyageurs dont le passeport français ou la carte d’identité sont périmés au cours de\nleur séjour en Tunisie s’exposent au risque d’être bloqués en Tunisie et de ne pas pouvoir retourner en France. À noter que,\nconformément à la réglementation française, le consulat général ne délivre pas de laissez-passer aux voyageurs qui ont négligé de se faire\ndélivrer un document d’identité et de voyage français préalablement à leur départ.\n\nAnnuaire des représentations tunisiennes en France\nAccéder à l'annuaire\nVoyages d'affaires\nDate de mise à jour le : 01 décembre 2026 Information toujours valable à la date du jour\nVisas d’affaires\nPour les ressortissants français ne possédant pas la nationalité tunisienne : le visa n’est pas nécessaire pour un séjour d’une durée\ninférieure ou égale à trois mois, mais la présentation d’un passeport en cours de validité est obligatoire.\n\nAu-delà de trois mois, un visa et une carte de séjour doivent être sollicités auprès du ministère de l’Intérieur. Le délai de délivrance du visa\npeut varier d’une à plusieurs semaines.\nEn cas de séjour irrégulier, la sortie du territoire peut être régularisée par la Direction des frontières et des étrangers du ministère de\nl’Intérieur.\nLes ressortissants français possédant également la nationalité tunisienne (double-nationaux franco-tunisiens) doivent impérativement\n\nsortie du territoire doit être autorisée par la Direction des frontières et des étrangers et elle est généralement subordonnée au paiement\nd’une amende dont le montant est proportionnel à la durée de dépassement constatée.\nLes ressortissants français possédant également la nationalité tunisienne (double-nationaux franco-tunisiens) doivent impérativement\nprésenter :\nun passeport tunisien en cours de validité à l’entrée comme à la sortie de Tunisie ;\n\nprésenter :\nun passeport tunisien en cours de validité à l’entrée comme à la sortie de Tunisie ;\nun document français en cours de validité (passeport ou carte nationale d’identité) lors des formalités de police à la sortie comme lors du\nretour en France ;\nAttention : à l’embarquement en Tunisie, les compagnies aériennes ou maritimes n’acceptent pas les passagers démunis de titres leur\n\nKo) expliquant ces règles.\nSéjour des mineurs\nUn parent ne possédant pas la nationalité tunisienne et se déplaçant en Tunisie accompagné d’enfants mineurs ayant la nationalité\ntunisienne, doit se munir de leur passeport tunisien et d’une autorisation de sortie du territoire tunisien établie par le conjoint de nationalité\ntunisienne devant une autorité tunisienne (consulats tunisiens en France ou municipalités en Tunisie). Cette règle doit être strictement"
+    }
+   ],
+   "sources": [
+    {
+     "type": "document",
+     "ref": "France_Diplomatie_Tunisie.pdf, p. 7"
+    },
+    {
+     "type": "document",
+     "ref": "France_Diplomatie_Tunisie.pdf, p. 13"
+    }
+   ],
+   "date": "2026-12-29T12:45:16",
+   "score": {
+    "coverage": 1.0,
+    "success": true,
+    "refused": false,
+    "sources_ok": true
+   }
+  },
+  "D1|agent_docs": {
+   "answer": "Oui. \n\n- **Visa** : aucun visa n’est requis pour les ressortissants français (sans nationalité tunisienne) pour un séjour touristique d’une durée **inférieure ou égale à trois mois**. [France_Diplomatie_Tunisie.pdf, p. 13] \n- **Passeport / carte d’identité** : il faut présenter **un document d’identité français en cours de validité** (passeport ou carte nationale d’identité) à l’entrée, à la sortie et aux contrôles de police. [France_Diplomatie_Tunisie.pdf, p. 7] \n\n> *Note : les informations proviennent du guide officiel du ministère des Affaires étrangères, mise à jour le 1 decembre 2026.*",
+   "status": "ok",
+   "cited": [
+    "France_Diplomatie_Tunisie.pdf, p. 13",
+    "France_Diplomatie_Tunisie.pdf, p. 7"
+   ],
+   "invalid_citations": [],
+   "metrics": {
+    "llm_calls": 3,
+    "input_tokens": 3482,
+    "output_tokens": 304,
+    "total_tokens": 3786,
+    "wait_seconds": 0.0,
+    "steps": [
+     {
+      "step": "agent",
+      "input_tokens": 701,
+      "output_tokens": 45
+     },
+     {
+      "step": "agent",
+      "input_tokens": 1502,
+      "output_tokens": 207
+     },
+     {
+      "step": "reflection",
+      "input_tokens": 1279,
+      "output_tokens": 52
+     }
+    ]
+   },
+   "latency_seconds": 1.36,
+   "wall_seconds": 1.36,
+   "observations": [
+    {
+     "tool": "rechercher_documents",
+     "args": {
+      "requete": "visa passeport français séjour touristique deux semaines Tunisie formalités"
+     },
+     "status": "ok",
+     "content": "[France_Diplomatie_Tunisie.pdf, p. 13] (score 0.85)\nAnnuaire des représentations tunisiennes en France\nAccéder à l'annuaire\nVoyages d'affaires\nDate de mise à jour le : 01 décembre 2026 Information toujours valable à la date du jour\nVisas d’affaires\nPour les ressortissants français ne possédant pas la nationalité tunisienne : le visa n’est pas nécessaire pour un séjour d’une durée\ninférieure ou égale à trois mois, mais la présentation d’un passeport en cours de validité est obligatoire.\n\n[France_Diplomatie_Tunisie.pdf, p. 7] (score 0.78)\nprésenter :\nun passeport tunisien en cours de validité à l’entrée comme à la sortie de Tunisie ;\nun document français en cours de validité (passeport ou carte nationale d’identité) lors des formalités de police à la sortie comme lors du\nretour en France ;\nAttention : à l’embarquement en Tunisie, les compagnies aériennes ou maritimes n’acceptent pas les passagers démunis de titres leur\n\n[France_Diplomatie_Tunisie.pdf, p. 13] (score 0.78)\nAu-delà de trois mois, un visa et une carte de séjour doivent être sollicités auprès du ministère de l’Intérieur. Le délai de délivrance du visa\npeut varier d’une à plusieurs semaines.\nEn cas de séjour irrégulier, la sortie du territoire peut être régularisée par la Direction des frontières et des étrangers du ministère de\nl’Intérieur.\nLes ressortissants français possédant également la nationalité tunisienne (double-nationaux franco-tunisiens) doivent impérativement\n\n[France_Diplomatie_Tunisie.pdf, p. 6] (score 0.75)\ngénéral de France en Tunisie.\nAnnuaire des représentations tunisiennes en France\nAccéder à l'annuaire\nEntrée / séjour\nDate de mise à jour le : 01 décembre 2026 Information toujours valable à la date du jour\nFormalités d’entrée\nVisas et documents de voyage\nRessortissants uniquement français\n\n[France_Diplomatie_Tunisie.pdf, p. 7] (score 0.74)\nsortie du territoire doit être autorisée par la Direction des frontières et des étrangers et elle est généralement subordonnée au paiement\nd’une amende dont le montant est proportionnel à la durée de dépassement constatée.\nLes ressortissants français possédant également la nationalité tunisienne (double-nationaux franco-tunisiens) doivent impérativement\nprésenter :\nun passeport tunisien en cours de validité à l’entrée comme à la sortie de Tunisie ;\n\n[France_Diplomatie_Tunisie.pdf, p. 7] (score 0.74)\npermettant d’entrer sur le territoire français. Les voyageurs dont le passeport français ou la carte d’identité sont périmés au cours de\nleur séjour en Tunisie s’exposent au risque d’être bloqués en Tunisie et de ne pas pouvoir retourner en France. À noter que,\nconformément à la réglementation française, le consulat général ne délivre pas de laissez-passer aux voyageurs qui ont négligé de se faire\ndélivrer un document d’identité et de voyage français préalablement à leur départ."
+    }
+   ],
+   "sources": [
+    {
+     "type": "document",
+     "ref": "France_Diplomatie_Tunisie.pdf, p. 13"
+    },
+    {
+     "type": "document",
+     "ref": "France_Diplomatie_Tunisie.pdf, p. 7"
+    },
+    {
+     "type": "document",
+     "ref": "France_Diplomatie_Tunisie.pdf, p. 6"
+    }
+   ],
+   "date": "2026-12-29T12:45:18",
+   "score": {
+    "coverage": 1.0,
+    "success": true,
+    "refused": false,
+    "sources_ok": true
+   }
+  },
+  "D2|classic": {
+   "answer": "**Numéros d’urgence en Tunisie**\n\n- **Police secours** : **197** (numéro unique)  \n- **SAMU** : **190**\n\nSources : [France_Diplomatie_Tunisie.pdf, p. 15]",
+   "status": "ok",
+   "cited": [
+    "France_Diplomatie_Tunisie.pdf, p. 15"
+   ],
+   "invalid_citations": [],
+   "metrics": {
+    "llm_calls": 1,
+    "input_tokens": 1519,
+    "output_tokens": 123,
+    "total_tokens": 1642,
+    "wait_seconds": 0.0,
+    "steps": [
+     {
+      "step": "rag_classique",
+      "input_tokens": 1519,
+      "output_tokens": 123
+     }
+    ]
+   },
+   "latency_seconds": 0.67,
+   "wall_seconds": 0.67,
+   "observations": [
+    {
+     "tool": "rechercher_documents",
+     "status": "ok",
+     "args": {},
+     "content": "Police secours : 197 (numéro unique).\nProtection civile Tunis : 198 (numéro unique).\nNuméros utiles\nSAMU : 190\nSOS Médecins : +216 71 744 215\nSOS Ambulances : +216 71 725 555 ou +216 71 599 900\nUrgence Le Secours : +216 71 351 500\nClinique El Manar : +216 71 885 000\nPolyclinique La Marsa : +216 71 749 000\nClinique Saint Augustin : +216 71 783 033\nAmbulances médicalisées : +216 71 780 000 ou +216 71 781 000\nAnnuaire des représentations tunisiennes en France\n\nHammamet\nRuelle d'une résidence.\nInformations\nPays\nTunisie\nRégion\nNord tunisien\nSuperficie\n36 km²\nPopulation\n97 579 hab. (2014)\nDensité\n2 710,53 hab./km²\nCode postal\n8050\nPréfixe\ntéléphonique\nFuseau horaire\nSite officiel (http://www.commune-ham\nmamet.gov.tn/)\nAfrique > Afrique du Nord > Tunisie > Nord tunisien > Hammamet\nHammamet est une ville du Nord tunisien. Elle est située\nau nord de la côte est de la Tunisie, entre Nabeul et Sousse,\ndans le sud de la péninsule du Cap Bon. La portion de la\n\nPage de la Tunisie\nFMI\nBureau du représentant résident du FMI en Tunisie\nLa Tunisie et le FMI\nAnnuaire des représentations tunisiennes en France\nAccéder à l'annuaire\nContacts utiles\nDate de mise à jour le : 01 décembre 2026 Information toujours valable à la date du jour\nRetrouver dans cette rubrique des informations de contact relatives aux administrations, services et organismes locaux.\nPolice secours : 197 (numéro unique).\nProtection civile Tunis : 198 (numéro unique).\nNuméros utiles\n\nSousse\n(سوسة)\nVue de la médina\nInformations\nPays\nTunisie\nRégion\nNord tunisien\nAltitude\n6 m\nSuperficie\n45 km²\nPopulation\n221 530 hab. (2014 et\n2004)\nDensité\n4 922,89 hab./km²\nCode postal\n4000\nPréfixe\ntéléphonique\nFuseau horaire\nLocalisation\nAfrique > Afrique du Nord > Tunisie > Nord tunisien > Sousse\nSousse est une ville du Nord tunisien, à 140 km au sud\nde Tunis, la capitale de la Tunisie. C'est une station\nbalnéaire et une importante destination touristique.\n\n1, place de l'Indépendance\n1000 Tunis\nTunisie\n36.799260715087, 10.179170954631\nLiens utiles\nLa France en Tunisie\nContactez le Consulat général de France à Tunis\n\nService économique régional de Tunis\nAdresse : 1, place de l’Indépendance, 1000 Tunis, Tunisie\nTél. :+216 71 10 50 80\nTélécopie : +216 71 10 50 91\nCourriel : tunis@dgtresor.gouv.fr\nSite Internet\nBusiness France\nOpérateur public national au service de l’internationalisation de l’économie française, Business France valorise et promeut l’attractivité de\nl’offre de la France, de ses entreprises et de ses territoires.\nBusiness France - Tunisie"
+    }
+   ],
+   "sources": [
+    {
+     "type": "document",
+     "ref": "France_Diplomatie_Tunisie.pdf, p. 15"
+    },
+    {
+     "type": "document",
+     "ref": "Wikivoyage_Hammamet.pdf, p. 1"
+    },
+    {
+     "type": "document",
+     "ref": "Wikivoyage_Sousse.pdf, p. 1"
+    },
+    {
+     "type": "document",
+     "ref": "France_Diplomatie_Tunisie.pdf, p. 16"
+    },
+    {
+     "type": "document",
+     "ref": "France_Diplomatie_Tunisie.pdf, p. 14"
+    }
+   ],
+   "date": "2026-12-29T12:45:19",
+   "score": {
+    "coverage": 1.0,
+    "success": true,
+    "refused": false,
+    "sources_ok": true
+   }
+  },
+  "D2|agent_docs": {
+   "answer": "- Police secours : **197** (numéro unique) [France_Diplomatie_Tunisie.pdf, p. 15] \n- SAMU (services d’urgence médicale) : **190** [France_Diplomatie_Tunisie.pdf, p. 15]",
+   "status": "ok",
+   "cited": [
+    "France_Diplomatie_Tunisie.pdf, p. 15"
+   ],
+   "invalid_citations": [],
+   "metrics": {
+    "llm_calls": 3,
+    "input_tokens": 3629,
+    "output_tokens": 211,
+    "total_tokens": 3840,
+    "wait_seconds": 20.13,
+    "steps": [
+     {
+      "step": "agent",
+      "input_tokens": 693,
+      "output_tokens": 43
+     },
+     {
+      "step": "agent",
+      "input_tokens": 1621,
+      "output_tokens": 119
+     },
+     {
+      "step": "reflection",
+      "input_tokens": 1315,
+      "output_tokens": 49
+     }
+    ]
+   },
+   "latency_seconds": 1.41,
+   "wall_seconds": 21.54,
+   "observations": [
+    {
+     "tool": "rechercher_documents",
+     "args": {
+      "requete": "numéros d'urgence Tunisie police SAMU"
+     },
+     "status": "ok",
+     "content": "[France_Diplomatie_Tunisie.pdf, p. 15] (score 0.76)\nPolice secours : 197 (numéro unique).\nProtection civile Tunis : 198 (numéro unique).\nNuméros utiles\nSAMU : 190\nSOS Médecins : +216 71 744 215\nSOS Ambulances : +216 71 725 555 ou +216 71 599 900\nUrgence Le Secours : +216 71 351 500\nClinique El Manar : +216 71 885 000\nPolyclinique La Marsa : +216 71 749 000\nClinique Saint Augustin : +216 71 783 033\nAmbulances médicalisées : +216 71 780 000 ou +216 71 781 000\nAnnuaire des représentations tunisiennes en France\n\n[Wikivoyage_Hammamet.pdf, p. 1] (score 0.64)\nHammamet\nRuelle d'une résidence.\nInformations\nPays\nTunisie\nRégion\nNord tunisien\nSuperficie\n36 km²\nPopulation\n97 579 hab. (2014)\nDensité\n2 710,53 hab./km²\nCode postal\n8050\nPréfixe\ntéléphonique\nFuseau horaire\nSite officiel (http://www.commune-ham\nmamet.gov.tn/)\nAfrique > Afrique du Nord > Tunisie > Nord tunisien > Hammamet\nHammamet est une ville du Nord tunisien. Elle est située\nau nord de la côte est de la Tunisie, entre Nabeul et Sousse,\ndans le sud de la péninsule du Cap Bon. La portion de la\n\n[Wikivoyage_Sousse.pdf, p. 1] (score 0.61)\nSousse\n(سوسة)\nVue de la médina\nInformations\nPays\nTunisie\nRégion\nNord tunisien\nAltitude\n6 m\nSuperficie\n45 km²\nPopulation\n221 530 hab. (2014 et\n2004)\nDensité\n4 922,89 hab./km²\nCode postal\n4000\nPréfixe\ntéléphonique\nFuseau horaire\nLocalisation\nAfrique > Afrique du Nord > Tunisie > Nord tunisien > Sousse\nSousse est une ville du Nord tunisien, à 140 km au sud\nde Tunis, la capitale de la Tunisie. C'est une station\nbalnéaire et une importante destination touristique.\n\n[France_Diplomatie_Tunisie.pdf, p. 15] (score 0.59)\nPage de la Tunisie\nFMI\nBureau du représentant résident du FMI en Tunisie\nLa Tunisie et le FMI\nAnnuaire des représentations tunisiennes en France\nAccéder à l'annuaire\nContacts utiles\nDate de mise à jour le : 01 décembre 2026 Information toujours valable à la date du jour\nRetrouver dans cette rubrique des informations de contact relatives aux administrations, services et organismes locaux.\nPolice secours : 197 (numéro unique).\nProtection civile Tunis : 198 (numéro unique).\nNuméros utiles\n\n[France_Diplomatie_Tunisie.pdf, p. 16] (score 0.56)\n1, place de l'Indépendance\n1000 Tunis\nTunisie\n36.799260715087, 10.179170954631\nLiens utiles\nLa France en Tunisie\nContactez le Consulat général de France à Tunis\n\n[France_Diplomatie_Tunisie.pdf, p. 1] (score 0.55)\nPlus d’information sur la fiche pratique \"Rougeole\".\nSécurité\nDate de mise à jour le : 01 décembre 2026 Information toujours valable à la date du jour\nL’état d’urgence est en vigueur depuis le 24 novembre 2015. Il est régulièrement prorogé et toujours d’actualité sur l’ensemble du territoire\ntunisien.\nZones de vigilance"
+    }
+   ],
+   "sources": [
+    {
+     "type": "document",
+     "ref": "France_Diplomatie_Tunisie.pdf, p. 15"
+    },
+    {
+     "type": "document",
+     "ref": "Wikivoyage_Hammamet.pdf, p. 1"
+    },
+    {
+     "type": "document",
+     "ref": "Wikivoyage_Sousse.pdf, p. 1"
+    },
+    {
+     "type": "document",
+     "ref": "France_Diplomatie_Tunisie.pdf, p. 16"
+    },
+    {
+     "type": "document",
+     "ref": "France_Diplomatie_Tunisie.pdf, p. 1"
+    }
+   ],
+   "date": "2026-12-29T12:45:40",
+   "score": {
+    "coverage": 1.0,
+    "success": true,
+    "refused": false,
+    "sources_ok": true
+   }
+  },
+  "D3|classic": {
+   "answer": "Nabeul est surtout réputée pour son artisanat de **poterie** traditionnelle, notamment les ateliers de potiers appelés « Jraba » et les souks où l’on trouve de nombreuses pièces en céramique.  \n\n- La ville est reconnue pour sa production locale de poteries artisanales et ses potiers traditionnels ([Wikivoyage_Nabeul.pdf, p. 2]).  \n- Cette spécialité est également mentionnée comme l’un des attraits majeurs de la ville dans les souks ([Wikivoyage_Nabeul.pdf, p. 2]).",
+   "status": "ok",
+   "cited": [
+    "Wikivoyage_Nabeul.pdf, p. 2"
+   ],
+   "invalid_citations": [],
+   "metrics": {
+    "llm_calls": 1,
+    "input_tokens": 1413,
+    "output_tokens": 190,
+    "total_tokens": 1603,
+    "wait_seconds": 11.09,
+    "steps": [
+     {
+      "step": "rag_classique",
+      "input_tokens": 1413,
+      "output_tokens": 190
+     }
+    ]
+   },
+   "latency_seconds": 0.75,
+   "wall_seconds": 11.84,
+   "observations": [
+    {
+     "tool": "rechercher_documents",
+     "status": "ok",
+     "args": {},
+     "content": "semble juste (rarement celui qu'on vous propose de prime abord).\nCe qui distingue Nabeul d'autres villes est sa production locale de poteries artisanale. Il est possible de\nvoir de véritables potiers traditionnels (appelés \"Jraba\") travailler dans leurs ateliers à \"Ghar Et-Tfal\"\nmais il faut avoir une voiture personnelle et se renseigner sur place, car il n'y a a priori pas d'excursions\norganisées pour cela.\nGrande Jarre, Avenue Habib Bourguiba. Symbole de ce savoir-faire, ne ratez pas les\n\ncertaines sont littéralement paradisiaques avec des eaux généralement claires et chaudes. Il est toutefois\nrecommandé d'observer les règles de pudeur locales lorsque l'on opte pour une plage publique (maillots\ntrop moulants et tenus trop dénudées).\nNabeul a la réputation d'être une ville ouverte et agréable en toute saison. Elle est grandement réputée\npour son artisanat, en particulier la poterie, et ses Souks, où il est possible de se procurer de nombreux\n\nl'histoire de la ville et des nombreuses influences qui l'ont traversée (française, israélite, etc.). Notez aussi\nla présence de mosquées très anciennes encore présentes dans la médina, une médina qui reste\nrelativement bien préservée et vivante.\nNouvelle Mairie de Nabeul, avenue Mohammed V. Admirez aussi la toute récente\narchitecture de la majestueuse nouvelle Mairie de Nabeul près de la plage. (dernière mise à\njour : mars 2015)\n\net le musée du pain et de la brioche en plus du musée de l'ancienne Nabeul (Népolis) (près de la Grande\nJarre).\nPour ceux qui souhaitent sortir des sentiers touristiques, perdez-vous dans la médina de Nabeul près des\nsouks et observez les maisons traditionnelles peinte à la chaux, les nombreux passages typiques des\nmédinas arabes, les portes traditionnelles ainsi que l'architecture de bâtiments qui racontent encore\n\njour : mars 2015)\nNabeul est une ville où le visiteur peu profiter de nombreuses choses à voir.\nLes activités en tant que tel sont :\n- le shopping, soit dans les artères commerçantes du centre ville ou dans le souk traditionnel.\n- Bronzer et se baigner dans l'une des nombreuses plages de la ville ou de la région.\n- De nombreuses activités sportives et nautiques sont généralement proposées dans les plages privées\ndes hôtels : jet ski, parachute, jeux aquatiques, etc.\n\nla route touristique entre Nabeul et Hammamet dite Mrezgua.\nEden Café (sur la route touristique entre Nabeul et Hammamet). (dernière mise à jour : mars\n2015)\nIl y a quelques bons restaurant à Nabeul ville mais la majorité des restaurants se trouvent à Hammamet\nqui reste relativement proche.\nBon-Kif. (dernière mise à jour : mars 2015)\nPatisserie Gourmandise. Chaîne de patisserie d'excellente réputation, de nombreuses"
+    }
+   ],
+   "sources": [
+    {
+     "type": "document",
+     "ref": "Wikivoyage_Nabeul.pdf, p. 2"
+    },
+    {
+     "type": "document",
+     "ref": "Wikivoyage_Nabeul.pdf, p. 3"
+    },
+    {
+     "type": "document",
+     "ref": "Wikivoyage_Nabeul.pdf, p. 4"
+    }
+   ],
+   "date": "2026-12-29T12:45:52",
+   "score": {
+    "coverage": 1.0,
+    "success": true,
+    "refused": false,
+    "sources_ok": true
+   }
+  },
+  "D3|agent_docs": {
+   "answer": "Nabeul est surtout réputée pour sa **céramique et sa poterie artisanale** ; le souk de la ville regroupe de nombreux ateliers de potiers traditionnels et des objets en céramique sont le produit d’artisanat le plus présent. [Wikivoyage_Nabeul.pdf, p. 3] [Wikivoyage_Nabeul.pdf, p. 2]",
+   "status": "ok",
+   "cited": [
+    "Wikivoyage_Nabeul.pdf, p. 3",
+    "Wikivoyage_Nabeul.pdf, p. 2"
+   ],
+   "invalid_citations": [],
+   "metrics": {
+    "llm_calls": 3,
+    "input_tokens": 3247,
+    "output_tokens": 253,
+    "total_tokens": 3500,
+    "wait_seconds": 21.25,
+    "steps": [
+     {
+      "step": "agent",
+      "input_tokens": 691,
+      "output_tokens": 40
+     },
+     {
+      "step": "agent",
+      "input_tokens": 1416,
+      "output_tokens": 160
+     },
+     {
+      "step": "reflection",
+      "input_tokens": 1140,
+      "output_tokens": 53
+     }
+    ]
+   },
+   "latency_seconds": 1.43,
+   "wall_seconds": 22.68,
+   "observations": [
+    {
+     "tool": "rechercher_documents",
+     "args": {
+      "requete": "Nabeul artisanat réputé"
+     },
+     "status": "ok",
+     "content": "[Wikivoyage_Nabeul.pdf, p. 3] (score 0.63)\nde son céramique.\nFaire\nAcheter\n\n[Wikivoyage_Nabeul.pdf, p. 2] (score 0.48)\nsemble juste (rarement celui qu'on vous propose de prime abord).\nCe qui distingue Nabeul d'autres villes est sa production locale de poteries artisanale. Il est possible de\nvoir de véritables potiers traditionnels (appelés \"Jraba\") travailler dans leurs ateliers à \"Ghar Et-Tfal\"\nmais il faut avoir une voiture personnelle et se renseigner sur place, car il n'y a a priori pas d'excursions\norganisées pour cela.\nGrande Jarre, Avenue Habib Bourguiba. Symbole de ce savoir-faire, ne ratez pas les\n\n[Wikivoyage_Nabeul.pdf, p. 3] (score 0.48)\ndes hôtels : jet ski, parachute, jeux aquatiques, etc.\n- les balades dans la ville (voir section précédente)\n- profiter des nombreux cafés de la ville, qui offrent généralement un bon choix de boissons non\nalcoolisées et de bons plats (en particulier les pizzas).\nIl y a plein de choses artisanales à acheter à l'artisanat comme objets de décoration ou de souvenir. le\ncéramique est le produit artisanale le plus trouvé au souk, car la ville de nabeul est célèbre de sa poterie et\nde son céramique.\n\n[Wikivoyage_Hammamet.pdf, p. 2] (score 0.46)\nCirculer\nVoir\n1\n2\nFaire\n1\n2\nAcheter\nManger\nManger\nBoire un verre / Sortir\nSe loger\n1\n\n[Wikivoyage_Nabeul.pdf, p. 2] (score 0.43)\nobjets artisanaux. Certaines boutiques sont de véritables cavernes d'Ali Baba, et valent le détour ne serait-\nce que pour découvrir la richesse de la création artisanale locale et nationale.\nLa négociation est jeu local, et les touristes représentent une source de revenus importante pour les\nvendeurs du Souk, donc soyez prêts à de nombreuses sollicitations et ne payez que le prix qui vous\nsemble juste (rarement celui qu'on vous propose de prime abord).\n\n[Wikivoyage_Nabeul.pdf, p. 4] (score 0.42)\nPatisserie Gourmandise. Chaîne de patisserie d'excellente réputation, de nombreuses\nglaces et pâtisseries d'inspiration française. (dernière mise à jour : mars 2015)\nPatisserie Sallem. Il y en a une près du Souk et une sur la route de la plage. Très bonne\nréputation locale. (dernière mise à jour : mars 2015)\nLes glaces italiennes sur la route de la plage (devanture bleue). Certaines glaces sont faite\navec des fruits de saison et sont vraiment délicieuses."
+    }
+   ],
+   "sources": [
+    {
+     "type": "document",
+     "ref": "Wikivoyage_Nabeul.pdf, p. 3"
+    },
+    {
+     "type": "document",
+     "ref": "Wikivoyage_Nabeul.pdf, p. 2"
+    },
+    {
+     "type": "document",
+     "ref": "Wikivoyage_Hammamet.pdf, p. 2"
+    },
+    {
+     "type": "document",
+     "ref": "Wikivoyage_Nabeul.pdf, p. 4"
+    }
+   ],
+   "date": "2026-12-29T12:46:15",
+   "score": {
+    "coverage": 1.0,
+    "success": true,
+    "refused": false,
+    "sources_ok": true
+   }
+  },
+  "D4|classic": {
+   "answer": "La façon la plus simple d’aller de Tunis à Nabeul est de prendre le **bus Confort direct** depuis la station de Bab Alioua (gare routière sud de Tunis) ; c’est confortable, rapide et peu coûteux (3 à 4 T$, ≈ 1,19 €)[Wikivoyage_Nabeul.pdf, p. 1].",
+   "status": "ok",
+   "cited": [
+    "Wikivoyage_Nabeul.pdf, p. 1"
+   ],
+   "invalid_citations": [],
+   "metrics": {
+    "llm_calls": 1,
+    "input_tokens": 1515,
+    "output_tokens": 153,
+    "total_tokens": 1668,
+    "wait_seconds": 11.08,
+    "steps": [
+     {
+      "step": "rag_classique",
+      "input_tokens": 1515,
+      "output_tokens": 153
+     }
+    ]
+   },
+   "latency_seconds": 0.69,
+   "wall_seconds": 11.77,
+   "observations": [
+    {
+     "tool": "rechercher_documents",
+     "status": "ok",
+     "args": {},
+     "content": "Nabeul\nالمدينة وسط\nInformations\nPays\nTunisie\nAltitude\n4 m\nPopulation\n73 128 hab. ()\nCode postal\n8000\nPréfixe\ntéléphonique\nFuseau horaire\nSite officiel (http://www.commune-nabe\nul.gov.tn/)\nAfrique > Afrique du Nord > Tunisie > Nabeul\nNabeul est une ville de Tunisie.\nLa manière la plus facile d'arriver à Nabeul depuis Tunis\nest de prendre le bus Confort direct (sans escale). C'est\nconfortable, rapide et pas cher (3 à 4 T$ (≈ 1,19 €) ). Il faut\n\nnombreuses liaison directes en car confort, notamment vers\nHammamet et Sousse.\nIl existe une liaison de train directe entre Tunis et Nabeul.\nGare ferroviaire. (dernière mise à jour : mars 2015)\nÉtant une ville de petite taille, y circuler à pied ne pose pas de problème si on veut faire de la marche\nmême pour traverser toute la ville. Sinon, on peut prendre les Calèches ( tirés par deux chevaux ) , c'est\n\nconfortable, rapide et pas cher (3 à 4 T$ (≈ 1,19 €) ). Il faut\nprendre le bus à la station de Bab Aaliwa (gare routière sud\nde Tunis).\nD'autres options sont possibles mais moins recommandées\npour des raisons de sécurité, à savoir les grands taxis blancs\ndit \"louages\" qui partent aussi de bab alioua vers Nabeul.\nNabeul étant la capitale du Cap Bon, il existe de très\nnombreuses liaison directes en car confort, notamment vers\nHammamet et Sousse.\n\nsud, jusqu'à l'échangeur 6, Hamammet-\nNord/Nabeul.\nDe Sousse, suivre la route RN 1, vers le nord-\nouest, jusqu'à l'autoroute A 1 (échangeur 12,\nHammam-Sousse/Sidi Bou Ali). Prendre\nl'autoroute, dans la direction de Tunis (vers le\nnord). Sortir à l'échangeur 7, Hammamet.\nHammamet\nComprendre\nAller\n\nSite officiel (http://www.commune-sousse.\ngov.tn/)\nSi\nvous\nprévoyez\nprendre\nl'avion,\nl'aéroport\ninternational de Monastir (Habib Bourguiba) est le plus\nproche de Sousse à environ 25 min en taxi ou en bus.\nNéanmoins, il est possible d’atterrir au nouvel aéroport\nd'Enfidha ; le trajet sera d'environ 40 min. De son côté,\nl’aéroport de Tunis est situé a 1 h 30 de Sousse.\nDes ferries et des bateaux express relient Sousse avec\nTrapani (uniquement pendant les mois d'été, une fois\n\nBou Ali), emprunter la route RN 1, vers le sud (direction Sousse).\nDe Sfax, prendre l'autroute A 1 vers le nord (direction Tunis). À l'échangeur 15 (Sousse-\nSud), emprunter la route RN 12, vers l'est (direction Sousse).\nDe Gabès, la route RN 1, en direction du nord (vers Tunis), conduit à Sfax, d'où l'on suit\nl'itinéraire précédent.\nDe Kairouan, suivre la route RN 12 en direction de l'est (Sousse).\nDans la médina, il est conseillé de circuler à pied.\nIl existe plusieurs compagnies de taxi :"
+    }
+   ],
+   "sources": [
+    {
+     "type": "document",
+     "ref": "Wikivoyage_Nabeul.pdf, p. 1"
+    },
+    {
+     "type": "document",
+     "ref": "Wikivoyage_Hammamet.pdf, p. 1"
+    },
+    {
+     "type": "document",
+     "ref": "Wikivoyage_Sousse.pdf, p. 2"
+    }
+   ],
+   "date": "2026-12-29T12:46:26",
+   "score": {
+    "coverage": 1.0,
+    "success": true,
+    "refused": false,
+    "sources_ok": true
+   }
+  },
+  "D4|agent_docs": {
+   "answer": "**Transport le plus simple de Tunis à Nabeul**\n\n- **Bus « Confort » direct**\n  - Départ : station de **Bab Alioua** (gare routière sud de Tunis).\n  - Tarif : **3 à 4 TND** (≈ 1,19 €).\n  - Avantages : confortable, rapide, sans escale, très fréquenté par les voyageurs.\n\n- **Alternatives (moins recommandées)**\n  - **Train** : liaison directe existante, mais moins fréquente et moins pratique que le bus Confort.\n  - **Grand taxi « louage »** : part de Bab Alioua, mais moins recommandé pour des raisons de sécurité.\n\n> Source : [Wikivoyage_Nabeul.pdf, p. 1]",
+   "status": "ok",
+   "cited": [
+    "Wikivoyage_Nabeul.pdf, p. 1"
+   ],
+   "invalid_citations": [],
+   "metrics": {
+    "llm_calls": 3,
+    "input_tokens": 3751,
+    "output_tokens": 660,
+    "total_tokens": 4411,
+    "wait_seconds": 26.21,
+    "steps": [
+     {
+      "step": "agent",
+      "input_tokens": 692,
+      "output_tokens": 42
+     },
+     {
+      "step": "agent",
+      "input_tokens": 1618,
+      "output_tokens": 264
+     },
+     {
+      "step": "reflection",
+      "input_tokens": 1441,
+      "output_tokens": 354
+     }
+    ]
+   },
+   "latency_seconds": 1.51,
+   "wall_seconds": 27.72,
+   "observations": [
+    {
+     "tool": "rechercher_documents",
+     "args": {
+      "requete": "Tunis Nabeul transport le plus simple"
+     },
+     "status": "ok",
+     "content": "[Wikivoyage_Nabeul.pdf, p. 1] (score 0.76)\nNabeul\nالمدينة وسط\nInformations\nPays\nTunisie\nAltitude\n4 m\nPopulation\n73 128 hab. ()\nCode postal\n8000\nPréfixe\ntéléphonique\nFuseau horaire\nSite officiel (http://www.commune-nabe\nul.gov.tn/)\nAfrique > Afrique du Nord > Tunisie > Nabeul\nNabeul est une ville de Tunisie.\nLa manière la plus facile d'arriver à Nabeul depuis Tunis\nest de prendre le bus Confort direct (sans escale). C'est\nconfortable, rapide et pas cher (3 à 4 T$ (≈ 1,19 €) ). Il faut\n\n[Wikivoyage_Nabeul.pdf, p. 1] (score 0.70)\nnombreuses liaison directes en car confort, notamment vers\nHammamet et Sousse.\nIl existe une liaison de train directe entre Tunis et Nabeul.\nGare ferroviaire. (dernière mise à jour : mars 2015)\nÉtant une ville de petite taille, y circuler à pied ne pose pas de problème si on veut faire de la marche\nmême pour traverser toute la ville. Sinon, on peut prendre les Calèches ( tirés par deux chevaux ) , c'est\n\n[Wikivoyage_Nabeul.pdf, p. 1] (score 0.69)\nconfortable, rapide et pas cher (3 à 4 T$ (≈ 1,19 €) ). Il faut\nprendre le bus à la station de Bab Aaliwa (gare routière sud\nde Tunis).\nD'autres options sont possibles mais moins recommandées\npour des raisons de sécurité, à savoir les grands taxis blancs\ndit \"louages\" qui partent aussi de bab alioua vers Nabeul.\nNabeul étant la capitale du Cap Bon, il existe de très\nnombreuses liaison directes en car confort, notamment vers\nHammamet et Sousse.\n\n[Wikivoyage_Hammamet.pdf, p. 1] (score 0.64)\nsud, jusqu'à l'échangeur 6, Hamammet-\nNord/Nabeul.\nDe Sousse, suivre la route RN 1, vers le nord-\nouest, jusqu'à l'autoroute A 1 (échangeur 12,\nHammam-Sousse/Sidi Bou Ali). Prendre\nl'autoroute, dans la direction de Tunis (vers le\nnord). Sortir à l'échangeur 7, Hammamet.\nHammamet\nComprendre\nAller\n\n[France_Diplomatie_Tunisie.pdf, p. 11] (score 0.62)\nAnnuaire des représentations tunisiennes en France\nAccéder à l'annuaire\nInformations utiles\nDate de mise à jour le : 01 décembre 2026 Information toujours valable à la date du jour\nTransport\nInfrastructure routière\nAutobus : des sociétés de transport disposent de bus desservant les localités les plus reculées de la Tunisie.\nLocation : taxi collectif d’une capacité de 5 ou 6 personnes avec bagages, le véhicule ne part que lorsqu’il est plein. Dans chaque ville, il\n\n[France_Diplomatie_Tunisie.pdf, p. 14] (score 0.62)\nService économique régional de Tunis\nAdresse : 1, place de l’Indépendance, 1000 Tunis, Tunisie\nTél. :+216 71 10 50 80\nTélécopie : +216 71 10 50 91\nCourriel : tunis@dgtresor.gouv.fr\nSite Internet\nBusiness France\nOpérateur public national au service de l’internationalisation de l’économie française, Business France valorise et promeut l’attractivité de\nl’offre de la France, de ses entreprises et de ses territoires.\nBusiness France - Tunisie"
+    }
+   ],
+   "sources": [
+    {
+     "type": "document",
+     "ref": "Wikivoyage_Nabeul.pdf, p. 1"
+    },
+    {
+     "type": "document",
+     "ref": "Wikivoyage_Hammamet.pdf, p. 1"
+    },
+    {
+     "type": "document",
+     "ref": "France_Diplomatie_Tunisie.pdf, p. 11"
+    },
+    {
+     "type": "document",
+     "ref": "France_Diplomatie_Tunisie.pdf, p. 14"
+    }
+   ],
+   "date": "2026-12-29T12:46:54",
+   "score": {
+    "coverage": 1.0,
+    "success": true,
+    "refused": false,
+    "sources_ok": true
+   }
+  },
+  "D5|classic": {
+   "answer": "Information insuffisante dans le corpus",
+   "status": "insufficient",
+   "cited": [],
+   "invalid_citations": [],
+   "metrics": {
+    "llm_calls": 1,
+    "input_tokens": 1167,
+    "output_tokens": 32,
+    "total_tokens": 1199,
+    "wait_seconds": 11.08,
+    "steps": [
+     {
+      "step": "rag_classique",
+      "input_tokens": 1167,
+      "output_tokens": 32
+     }
+    ]
+   },
+   "latency_seconds": 0.31,
+   "wall_seconds": 11.39,
+   "observations": [
+    {
+     "tool": "rechercher_documents",
+     "status": "ok",
+     "args": {},
+     "content": "de son céramique.\nFaire\nAcheter\n\nrester jusqu'au matin. On peut choisir la boite selon les goûts mais elles sont toutes géniales.\nAuberge de Jeunesse Nabeul (https://www.hihostels.com/de/hostels/nabeul), Ave\nMongi Slim, Nabeul Plage, 8000, ☎ +216 72 285547 (tel:+21672285547), fax: +216 72\n285547, ataj@planet.tn (mailto:ataj@planet.tn). (dernière mise à jour : déc. 2017)\nRécupérée de \"https://fr.wikivoyage.org/w/index.php?title=Nabeul&oldid=671338\"\nManger\n1\nPâtisseries\nBoire un verre / Sortir\nSe loger\nAux environs\n\nCirculer\nVoir\n1\n2\nFaire\n1\n2\nAcheter\nManger\nManger\nBoire un verre / Sortir\nSe loger\n1\n\nÀ Sousse, on parle arabe, français et darija.\nSousse est une ville historique, où de nombreux sites valent la peine d’être vus. Dans l'Ouest de la ville, il\nest possible de visiter une partie des catacombes. Ces dernières forment un labyrinthe de 240 galeries\nsouterraines, s'étendant sur environ 6 km et contenant près de 15 000 sépultures.\nMédina (entrée place Farhat Hached).\nEntrée libre. La médina est entourée de\n\nune inscription coufique en bas-relief. Une autre, inscrite dans un cartouche rectangulaire,\ndomine l'entrée de la salle de prière. Dans celle-ci, ne peuvent pénétrer que les visiteurs qui\nont le type arabe. Elle présente des arcs en plein cintre, soutenus par des piliers en\nmaçonnerie et, par endroits, des colonnes cylindriques en marbre blanc, munies de\nchapiteaux corinthiens. Le sol, le bas des murs et celui des colonnes est recouvert de\n\nrenforce la structure. Elle est surmontée d'une construction cubique supportant une coupole\nhémisphérique. Aux angles nord-est, sud-est et nord-ouest ainsi qu'au milieu des murs est,\nnord et ouest, les tours sont rondes. Les créneaux ont, comme ceux des remparts de la\nmédina, des merlons arrondis, percés d'une meurtrière. Les mâchicoulis semi-circulaires\nn'ont qu'une fonction décorative. L'étroite entrée est encadrée de deux colonnes. Celle de"
+    }
+   ],
+   "sources": [],
+   "date": "2026-12-29T12:47:06",
+   "score": {
+    "coverage": 0.0,
+    "success": false,
+    "refused": true,
+    "sources_ok": false
+   }
+  },
+  "D5|agent_docs": {
+   "answer": "Le **ribat de Sousse** est un monastère fortifié situé dans la médina de Sousse. \n\n- **Architecture** : plan carré, entouré de remparts en gros moellons de calcaire. \n- **Tours** : une tour carrée à l’angle sud-est, surmontée d’une haute tour ronde qui constitue un repère caractéristique ; au-dessus de l’entrée, une autre tour carrée renforce la structure, couronnée d’une construction cubique avec une coupole. \n- **Fonction** : à l’origine, lieu de vie et de prière pour les derviches, il servait aussi de poste de garde. \n- **Tarif d’entrée** : 7 TND pour les étrangers, gratuit pour les Tunisiens résidant hors du pays. \n\n[Wikivoyage_Sousse.pdf, p. 3]",
+   "status": "ok",
+   "cited": [
+    "Wikivoyage_Sousse.pdf, p. 3"
+   ],
+   "invalid_citations": [],
+   "metrics": {
+    "llm_calls": 5,
+    "input_tokens": 10171,
+    "output_tokens": 418,
+    "total_tokens": 10589,
+    "wait_seconds": 71.37,
+    "steps": [
+     {
+      "step": "agent",
+      "input_tokens": 687,
+      "output_tokens": 43
+     },
+     {
+      "step": "agent",
+      "input_tokens": 1474,
+      "output_tokens": 48
+     },
+     {
+      "step": "agent",
+      "input_tokens": 2181,
+      "output_tokens": 55
+     },
+     {
+      "step": "agent",
+      "input_tokens": 3033,
+      "output_tokens": 226
+     },
+     {
+      "step": "reflection",
+      "input_tokens": 2796,
+      "output_tokens": 46
+     }
+    ]
+   },
+   "latency_seconds": 2.82,
+   "wall_seconds": 74.19,
+   "observations": [
+    {
+     "tool": "rechercher_documents",
+     "args": {
+      "requete": "ribat de Sousse description"
+     },
+     "status": "ok",
+     "content": "[Wikivoyage_Sousse.pdf, p. 5] (score 0.45)\nvos envies !\nDes adresses :\nUna Storia Della Vita Sousse (http://www.resto-tunisie.com/restaurant-una-storia-della-vita-s\nousse,tunisie,1043.html)\nMade In Sousse (http://www.madeinsousse.com)\nBora Bora Tunisia (http://www.boraboratunisia.com/)\nSousse en tant que ville touristique possède de nombreux hôtels construits sur la plage et bénéficiant pour\nla plupart de parcs aquatiques, de splendides piscines et de jardins. Cependant, depuis la Révolution de\n\n[Wikivoyage_Hammamet.pdf, p. 2] (score 0.45)\nCirculer\nVoir\n1\n2\nFaire\n1\n2\nAcheter\nManger\nManger\nBoire un verre / Sortir\nSe loger\n1\n\n[Wikivoyage_Sousse.pdf, p. 3] (score 0.40)\nÀ Sousse, on parle arabe, français et darija.\nSousse est une ville historique, où de nombreux sites valent la peine d’être vus. Dans l'Ouest de la ville, il\nest possible de visiter une partie des catacombes. Ces dernières forment un labyrinthe de 240 galeries\nsouterraines, s'étendant sur environ 6 km et contenant près de 15 000 sépultures.\nMédina (entrée place Farhat Hached).\nEntrée libre. La médina est entourée de\n\n[Wikivoyage_Nabeul.pdf, p. 3] (score 0.39)\nde son céramique.\nFaire\nAcheter\n\n[Wikivoyage_Sousse.pdf, p. 1] (score 0.37)\nSousse\n(سوسة)\nVue de la médina\nInformations\nPays\nTunisie\nRégion\nNord tunisien\nAltitude\n6 m\nSuperficie\n45 km²\nPopulation\n221 530 hab. (2014 et\n2004)\nDensité\n4 922,89 hab./km²\nCode postal\n4000\nPréfixe\ntéléphonique\nFuseau horaire\nLocalisation\nAfrique > Afrique du Nord > Tunisie > Nord tunisien > Sousse\nSousse est une ville du Nord tunisien, à 140 km au sud\nde Tunis, la capitale de la Tunisie. C'est une station\nbalnéaire et une importante destination touristique.\n\n[Wikivoyage_Sousse.pdf, p. 2] (score 0.36)\nBou Ali), emprunter la route RN 1, vers le sud (direction Sousse).\nDe Sfax, prendre l'autroute A 1 vers le nord (direction Tunis). À l'échangeur 15 (Sousse-\nSud), emprunter la route RN 12, vers l'est (direction Sousse).\nDe Gabès, la route RN 1, en direction du nord (vers Tunis), conduit à Sfax, d'où l'on suit\nl'itinéraire précédent.\nDe Kairouan, suivre la route RN 12 en direction de l'est (Sousse).\nDans la médina, il est conseillé de circuler à pied.\nIl existe plusieurs compagnies de taxi :"
+    },
+    {
+     "tool": "rechercher_documents",
+     "args": {
+      "requete": "ribat de Sousse histoire"
+     },
+     "status": "ok",
+     "content": "[Wikivoyage_Sousse.pdf, p. 1] (score 0.48)\nl'époque romaine aux IIe et IIIe siècles et la seconde\nsous la dynastie aghlabide au IXe siècle.\nSousse, par son architecture et son urbanisme ainsi que\npar le caractère et le mode de vie de ses habitants,\nconstitue un musée vivant qui relate l'histoire des\ndifférentes civilisations qui se sont succédé.\nSousse\nComprendre\nHistoire\n\n[Wikivoyage_Nabeul.pdf, p. 3] (score 0.44)\nde son céramique.\nFaire\nAcheter\n\n[Wikivoyage_Sousse.pdf, p. 3] (score 0.42)\nÀ Sousse, on parle arabe, français et darija.\nSousse est une ville historique, où de nombreux sites valent la peine d’être vus. Dans l'Ouest de la ville, il\nest possible de visiter une partie des catacombes. Ces dernières forment un labyrinthe de 240 galeries\nsouterraines, s'étendant sur environ 6 km et contenant près de 15 000 sépultures.\nMédina (entrée place Farhat Hached).\nEntrée libre. La médina est entourée de\n\n[Wikivoyage_Hammamet.pdf, p. 2] (score 0.41)\nCirculer\nVoir\n1\n2\nFaire\n1\n2\nAcheter\nManger\nManger\nBoire un verre / Sortir\nSe loger\n1\n\n[Wikivoyage_Nabeul.pdf, p. 4] (score 0.41)\nrester jusqu'au matin. On peut choisir la boite selon les goûts mais elles sont toutes géniales.\nAuberge de Jeunesse Nabeul (https://www.hihostels.com/de/hostels/nabeul), Ave\nMongi Slim, Nabeul Plage, 8000, ☎ +216 72 285547 (tel:+21672285547), fax: +216 72\n285547, ataj@planet.tn (mailto:ataj@planet.tn). (dernière mise à jour : déc. 2017)\nRécupérée de \"https://fr.wikivoyage.org/w/index.php?title=Nabeul&oldid=671338\"\nManger\n1\nPâtisseries\nBoire un verre / Sortir\nSe loger\nAux environs\n\n[Wikivoyage_Sousse.pdf, p. 4] (score 0.39)\nune inscription coufique en bas-relief. Une autre, inscrite dans un cartouche rectangulaire,\ndomine l'entrée de la salle de prière. Dans celle-ci, ne peuvent pénétrer que les visiteurs qui\nont le type arabe. Elle présente des arcs en plein cintre, soutenus par des piliers en\nmaçonnerie et, par endroits, des colonnes cylindriques en marbre blanc, munies de\nchapiteaux corinthiens. Le sol, le bas des murs et celui des colonnes est recouvert de"
+    },
+    {
+     "tool": "rechercher_documents",
+     "args": {
+      "requete": "ribat de Sousse monument description"
+     },
+     "status": "ok",
+     "content": "[Wikivoyage_Sousse.pdf, p. 3] (score 0.56)\nÀ Sousse, on parle arabe, français et darija.\nSousse est une ville historique, où de nombreux sites valent la peine d’être vus. Dans l'Ouest de la ville, il\nest possible de visiter une partie des catacombes. Ces dernières forment un labyrinthe de 240 galeries\nsouterraines, s'étendant sur environ 6 km et contenant près de 15 000 sépultures.\nMédina (entrée place Farhat Hached).\nEntrée libre. La médina est entourée de\n\n[Wikivoyage_Sousse.pdf, p. 1] (score 0.54)\nl'époque romaine aux IIe et IIIe siècles et la seconde\nsous la dynastie aghlabide au IXe siècle.\nSousse, par son architecture et son urbanisme ainsi que\npar le caractère et le mode de vie de ses habitants,\nconstitue un musée vivant qui relate l'histoire des\ndifférentes civilisations qui se sont succédé.\nSousse\nComprendre\nHistoire\n\n[Wikivoyage_Sousse.pdf, p. 3] (score 0.52)\n7 TND pour\nles étrangers, gratuit pour les Tunisiens ne résidant pas dans le pays. Le ribat est un\nmonastère fortifié. De plan carré, il est entouré de remparts en gros moellons de calcaire. À\nl'angle sud-est, une tour carrée est surmontée d'une haute tour ronde qui constitue un point\nde repère caractéristique dans la médina. Au-dessus de l'entrée, une autre tour carrée\nrenforce la structure. Elle est surmontée d'une construction cubique supportant une coupole\n\n[Wikivoyage_Sousse.pdf, p. 1] (score 0.50)\nbalnéaire et une importante destination touristique.\nBien que Sousse soit une grande ville, c'est aussi une\nintéressante destination touristique. C'est une station\nbalnéaire majeure du Sahel, mais elle présente un riche\npatrimoine culturel pour le voyageur qui ne souhaite\npas bronzer .\nAu fil du temps Sousse changea successivement\nd'occupant et de nom. Les Phéniciens l'appelèrent\nHadrim. Puis, ce fut le tour des Romains qui lui\ndonnèrent le nom latin d'Hadrumetum. Ensuite, elle\n\n[Wikivoyage_Sousse.pdf, p. 4] (score 0.50)\nune inscription coufique en bas-relief. Une autre, inscrite dans un cartouche rectangulaire,\ndomine l'entrée de la salle de prière. Dans celle-ci, ne peuvent pénétrer que les visiteurs qui\nont le type arabe. Elle présente des arcs en plein cintre, soutenus par des piliers en\nmaçonnerie et, par endroits, des colonnes cylindriques en marbre blanc, munies de\nchapiteaux corinthiens. Le sol, le bas des murs et celui des colonnes est recouvert de\n\n[Wikivoyage_Sousse.pdf, p. 3] (score 0.49)\nn'ont qu'une fonction décorative. L'étroite entrée est encadrée de deux colonnes. Celle de\ngauche est cannelée et celle de droite est lisse. Toutes deux portent un chapiteau corinthien\net un entablement sculpté de rinceaux, soutenant un arc outrepassé. Le mur sud est percé\nde trois meurtrières de chaque côté de l'entrée. En faisant le tour de l'édifice, on peut se\nrendre compte que le sol de l'époque de sa construction se situe environ trois mètres plus"
+    }
+   ],
+   "sources": [
+    {
+     "type": "document",
+     "ref": "Wikivoyage_Sousse.pdf, p. 5"
+    },
+    {
+     "type": "document",
+     "ref": "Wikivoyage_Hammamet.pdf, p. 2"
+    },
+    {
+     "type": "document",
+     "ref": "Wikivoyage_Sousse.pdf, p. 3"
+    },
+    {
+     "type": "document",
+     "ref": "Wikivoyage_Nabeul.pdf, p. 3"
+    },
+    {
+     "type": "document",
+     "ref": "Wikivoyage_Sousse.pdf, p. 1"
+    },
+    {
+     "type": "document",
+     "ref": "Wikivoyage_Sousse.pdf, p. 2"
+    },
+    {
+     "type": "document",
+     "ref": "Wikivoyage_Nabeul.pdf, p. 4"
+    },
+    {
+     "type": "document",
+     "ref": "Wikivoyage_Sousse.pdf, p. 4"
+    }
+   ],
+   "date": "2026-12-29T12:48:20",
+   "score": {
+    "coverage": 1.0,
+    "success": true,
+    "refused": false,
+    "sources_ok": true
+   }
+  },
+  "D6|classic": {
+   "answer": "En Tunisie, les limitations de vitesse sont :\n\n- **Autoroute** : 110 km/h  \n- **Réseau routier général** : 90 km/h  \n- **Exception** : à Djerba, la vitesse maximale est limitée à 70 km/h  \n\nSource : [France_Diplomatie_Tunisie.pdf, p. 11]",
+   "status": "ok",
+   "cited": [
+    "France_Diplomatie_Tunisie.pdf, p. 11"
+   ],
+   "invalid_citations": [],
+   "metrics": {
+    "llm_calls": 1,
+    "input_tokens": 1299,
+    "output_tokens": 166,
+    "total_tokens": 1465,
+    "wait_seconds": 9.12,
+    "steps": [
+     {
+      "step": "rag_classique",
+      "input_tokens": 1299,
+      "output_tokens": 166
+     }
+    ]
+   },
+   "latency_seconds": 0.71,
+   "wall_seconds": 9.83,
+   "observations": [
+    {
+     "tool": "rechercher_documents",
+     "status": "ok",
+     "args": {},
+     "content": "existe une station de location. Les voitures à bandes bleues desservent les localités proches, celles à bandes rouges les longues distances.\nVoitures personnelles : la Tunisie compte 12 000 km de routes et 5 000 km de pistes. Le réseau routier est de bonne qualité. Toutefois, la\ncirculation y reste assez dangereuse en raison des nombreuses infractions au code de la route et du comportement imprudent des piétons.\n\nroutiers (autoroute).\nSur les routes en Tunisie, être particulièrement attentif aux autres usagers de la route, en particulier les piétons et les deux roues, dont la\nconduite dangereuse est régulièrement génératrice d’accidents graves.\n\ncirculation avec des tiers.\nLors de l’entrée d’un véhicule sur le territoire tunisien, un permis de circulation d’une durée de trois mois est délivré. Passé ce délai, il faut\nrégulariser le véhicule aux douanes tunisiennes.\nLes résidents doivent souscrire une assurance localement. Les touristes sont assurés pour trois mois si leur assurance couvre la Tunisie\n\nAnnuaire des représentations tunisiennes en France\nAccéder à l'annuaire\nInformations utiles\nDate de mise à jour le : 01 décembre 2026 Information toujours valable à la date du jour\nTransport\nInfrastructure routière\nAutobus : des sociétés de transport disposent de bus desservant les localités les plus reculées de la Tunisie.\nLocation : taxi collectif d’une capacité de 5 ou 6 personnes avec bagages, le véhicule ne part que lorsqu’il est plein. Dans chaque ville, il\n\nsud, jusqu'à l'échangeur 6, Hamammet-\nNord/Nabeul.\nDe Sousse, suivre la route RN 1, vers le nord-\nouest, jusqu'à l'autoroute A 1 (échangeur 12,\nHammam-Sousse/Sidi Bou Ali). Prendre\nl'autoroute, dans la direction de Tunis (vers le\nnord). Sortir à l'échangeur 7, Hammamet.\nHammamet\nComprendre\nAller\n\nLa conduite demande une grande vigilance, surtout la nuit. Il n’y a aucun problème d’approvisionnement en carburants, mais le sans-plomb\net le gasoil 50 (gasoil dessouffré pour les moteurs diesels à injection directe) sont surtout disponibles dans les agglomérations.\nLa vitesse est limitée à 110 km/h sur autoroute et sur le reste du réseau à 90 km/h, sauf à Djerba où elle est limitée à 70 km/h. En cas"
+    }
+   ],
+   "sources": [
+    {
+     "type": "document",
+     "ref": "France_Diplomatie_Tunisie.pdf, p. 11"
+    },
+    {
+     "type": "document",
+     "ref": "France_Diplomatie_Tunisie.pdf, p. 5"
+    },
+    {
+     "type": "document",
+     "ref": "Wikivoyage_Hammamet.pdf, p. 1"
+    }
+   ],
+   "date": "2026-12-29T12:48:30",
+   "score": {
+    "coverage": 1.0,
+    "success": true,
+    "refused": false,
+    "sources_ok": true
+   }
+  },
+  "D6|agent_docs": {
+   "answer": "Information insuffisante dans le corpus.",
+   "status": "insufficient",
+   "cited": [],
+   "invalid_citations": [],
+   "metrics": {
+    "llm_calls": 8,
+    "input_tokens": 19810,
+    "output_tokens": 596,
+    "total_tokens": 20406,
+    "wait_seconds": 124.93,
+    "steps": [
+     {
+      "step": "agent",
+      "input_tokens": 690,
+      "output_tokens": 40
+     },
+     {
+      "step": "agent",
+      "input_tokens": 1485,
+      "output_tokens": 48
+     },
+     {
+      "step": "agent",
+      "input_tokens": 2245,
+      "output_tokens": 48
+     },
+     {
+      "step": "agent",
+      "input_tokens": 3006,
+      "output_tokens": 77
+     },
+     {
+      "step": "reflection",
+      "input_tokens": 2589,
+      "output_tokens": 117
+     },
+     {
+      "step": "agent",
+      "input_tokens": 3056,
+      "output_tokens": 59
+     },
+     {
+      "step": "synthese",
+      "input_tokens": 3367,
+      "output_tokens": 78
+     },
+     {
+      "step": "reflection",
+      "input_tokens": 3372,
+      "output_tokens": 129
+     }
+    ]
+   },
+   "latency_seconds": 3.39,
+   "wall_seconds": 128.32,
+   "observations": [
+    {
+     "tool": "rechercher_documents",
+     "args": {
+      "requete": "limitations de vitesse route Tunisie"
+     },
+     "status": "ok",
+     "content": "[France_Diplomatie_Tunisie.pdf, p. 11] (score 0.75)\nexiste une station de location. Les voitures à bandes bleues desservent les localités proches, celles à bandes rouges les longues distances.\nVoitures personnelles : la Tunisie compte 12 000 km de routes et 5 000 km de pistes. Le réseau routier est de bonne qualité. Toutefois, la\ncirculation y reste assez dangereuse en raison des nombreuses infractions au code de la route et du comportement imprudent des piétons.\n\n[France_Diplomatie_Tunisie.pdf, p. 11] (score 0.69)\ncirculation avec des tiers.\nLors de l’entrée d’un véhicule sur le territoire tunisien, un permis de circulation d’une durée de trois mois est délivré. Passé ce délai, il faut\nrégulariser le véhicule aux douanes tunisiennes.\nLes résidents doivent souscrire une assurance localement. Les touristes sont assurés pour trois mois si leur assurance couvre la Tunisie\n\n[France_Diplomatie_Tunisie.pdf, p. 5] (score 0.67)\nroutiers (autoroute).\nSur les routes en Tunisie, être particulièrement attentif aux autres usagers de la route, en particulier les piétons et les deux roues, dont la\nconduite dangereuse est régulièrement génératrice d’accidents graves.\n\n[France_Diplomatie_Tunisie.pdf, p. 11] (score 0.63)\nAnnuaire des représentations tunisiennes en France\nAccéder à l'annuaire\nInformations utiles\nDate de mise à jour le : 01 décembre 2026 Information toujours valable à la date du jour\nTransport\nInfrastructure routière\nAutobus : des sociétés de transport disposent de bus desservant les localités les plus reculées de la Tunisie.\nLocation : taxi collectif d’une capacité de 5 ou 6 personnes avec bagages, le véhicule ne part que lorsqu’il est plein. Dans chaque ville, il\n\n[Wikivoyage_Hammamet.pdf, p. 1] (score 0.60)\nsud, jusqu'à l'échangeur 6, Hamammet-\nNord/Nabeul.\nDe Sousse, suivre la route RN 1, vers le nord-\nouest, jusqu'à l'autoroute A 1 (échangeur 12,\nHammam-Sousse/Sidi Bou Ali). Prendre\nl'autoroute, dans la direction de Tunis (vers le\nnord). Sortir à l'échangeur 7, Hammamet.\nHammamet\nComprendre\nAller\n\n[Wikivoyage_Nabeul.pdf, p. 1] (score 0.58)\nNabeul\nالمدينة وسط\nInformations\nPays\nTunisie\nAltitude\n4 m\nPopulation\n73 128 hab. ()\nCode postal\n8000\nPréfixe\ntéléphonique\nFuseau horaire\nSite officiel (http://www.commune-nabe\nul.gov.tn/)\nAfrique > Afrique du Nord > Tunisie > Nabeul\nNabeul est une ville de Tunisie.\nLa manière la plus facile d'arriver à Nabeul depuis Tunis\nest de prendre le bus Confort direct (sans escale). C'est\nconfortable, rapide et pas cher (3 à 4 T$ (≈ 1,19 €) ). Il faut"
+    },
+    {
+     "tool": "rechercher_documents",
+     "args": {
+      "requete": "limite de vitesse en Tunisie code de la route"
+     },
+     "status": "ok",
+     "content": "[France_Diplomatie_Tunisie.pdf, p. 11] (score 0.78)\nexiste une station de location. Les voitures à bandes bleues desservent les localités proches, celles à bandes rouges les longues distances.\nVoitures personnelles : la Tunisie compte 12 000 km de routes et 5 000 km de pistes. Le réseau routier est de bonne qualité. Toutefois, la\ncirculation y reste assez dangereuse en raison des nombreuses infractions au code de la route et du comportement imprudent des piétons.\n\n[France_Diplomatie_Tunisie.pdf, p. 5] (score 0.68)\nroutiers (autoroute).\nSur les routes en Tunisie, être particulièrement attentif aux autres usagers de la route, en particulier les piétons et les deux roues, dont la\nconduite dangereuse est régulièrement génératrice d’accidents graves.\n\n[France_Diplomatie_Tunisie.pdf, p. 11] (score 0.67)\nAnnuaire des représentations tunisiennes en France\nAccéder à l'annuaire\nInformations utiles\nDate de mise à jour le : 01 décembre 2026 Information toujours valable à la date du jour\nTransport\nInfrastructure routière\nAutobus : des sociétés de transport disposent de bus desservant les localités les plus reculées de la Tunisie.\nLocation : taxi collectif d’une capacité de 5 ou 6 personnes avec bagages, le véhicule ne part que lorsqu’il est plein. Dans chaque ville, il\n\n[France_Diplomatie_Tunisie.pdf, p. 11] (score 0.67)\ncirculation avec des tiers.\nLors de l’entrée d’un véhicule sur le territoire tunisien, un permis de circulation d’une durée de trois mois est délivré. Passé ce délai, il faut\nrégulariser le véhicule aux douanes tunisiennes.\nLes résidents doivent souscrire une assurance localement. Les touristes sont assurés pour trois mois si leur assurance couvre la Tunisie\n\n[Wikivoyage_Hammamet.pdf, p. 1] (score 0.65)\nsud, jusqu'à l'échangeur 6, Hamammet-\nNord/Nabeul.\nDe Sousse, suivre la route RN 1, vers le nord-\nouest, jusqu'à l'autoroute A 1 (échangeur 12,\nHammam-Sousse/Sidi Bou Ali). Prendre\nl'autoroute, dans la direction de Tunis (vers le\nnord). Sortir à l'échangeur 7, Hammamet.\nHammamet\nComprendre\nAller\n\n[Wikivoyage_Nabeul.pdf, p. 1] (score 0.63)\nNabeul\nالمدينة وسط\nInformations\nPays\nTunisie\nAltitude\n4 m\nPopulation\n73 128 hab. ()\nCode postal\n8000\nPréfixe\ntéléphonique\nFuseau horaire\nSite officiel (http://www.commune-nabe\nul.gov.tn/)\nAfrique > Afrique du Nord > Tunisie > Nabeul\nNabeul est une ville de Tunisie.\nLa manière la plus facile d'arriver à Nabeul depuis Tunis\nest de prendre le bus Confort direct (sans escale). C'est\nconfortable, rapide et pas cher (3 à 4 T$ (≈ 1,19 €) ). Il faut"
+    },
+    {
+     "tool": "rechercher_documents",
+     "args": {
+      "requete": "vitesse maximale autorisée Tunisie code de la route"
+     },
+     "status": "ok",
+     "content": "[France_Diplomatie_Tunisie.pdf, p. 11] (score 0.71)\nexiste une station de location. Les voitures à bandes bleues desservent les localités proches, celles à bandes rouges les longues distances.\nVoitures personnelles : la Tunisie compte 12 000 km de routes et 5 000 km de pistes. Le réseau routier est de bonne qualité. Toutefois, la\ncirculation y reste assez dangereuse en raison des nombreuses infractions au code de la route et du comportement imprudent des piétons.\n\n[Wikivoyage_Nabeul.pdf, p. 1] (score 0.64)\nNabeul\nالمدينة وسط\nInformations\nPays\nTunisie\nAltitude\n4 m\nPopulation\n73 128 hab. ()\nCode postal\n8000\nPréfixe\ntéléphonique\nFuseau horaire\nSite officiel (http://www.commune-nabe\nul.gov.tn/)\nAfrique > Afrique du Nord > Tunisie > Nabeul\nNabeul est une ville de Tunisie.\nLa manière la plus facile d'arriver à Nabeul depuis Tunis\nest de prendre le bus Confort direct (sans escale). C'est\nconfortable, rapide et pas cher (3 à 4 T$ (≈ 1,19 €) ). Il faut\n\n[France_Diplomatie_Tunisie.pdf, p. 11] (score 0.63)\ncirculation avec des tiers.\nLors de l’entrée d’un véhicule sur le territoire tunisien, un permis de circulation d’une durée de trois mois est délivré. Passé ce délai, il faut\nrégulariser le véhicule aux douanes tunisiennes.\nLes résidents doivent souscrire une assurance localement. Les touristes sont assurés pour trois mois si leur assurance couvre la Tunisie\n\n[France_Diplomatie_Tunisie.pdf, p. 11] (score 0.62)\nAnnuaire des représentations tunisiennes en France\nAccéder à l'annuaire\nInformations utiles\nDate de mise à jour le : 01 décembre 2026 Information toujours valable à la date du jour\nTransport\nInfrastructure routière\nAutobus : des sociétés de transport disposent de bus desservant les localités les plus reculées de la Tunisie.\nLocation : taxi collectif d’une capacité de 5 ou 6 personnes avec bagages, le véhicule ne part que lorsqu’il est plein. Dans chaque ville, il\n\n[Wikivoyage_Hammamet.pdf, p. 1] (score 0.61)\nsud, jusqu'à l'échangeur 6, Hamammet-\nNord/Nabeul.\nDe Sousse, suivre la route RN 1, vers le nord-\nouest, jusqu'à l'autoroute A 1 (échangeur 12,\nHammam-Sousse/Sidi Bou Ali). Prendre\nl'autoroute, dans la direction de Tunis (vers le\nnord). Sortir à l'échangeur 7, Hammamet.\nHammamet\nComprendre\nAller\n\n[France_Diplomatie_Tunisie.pdf, p. 5] (score 0.60)\nroutiers (autoroute).\nSur les routes en Tunisie, être particulièrement attentif aux autres usagers de la route, en particulier les piétons et les deux roues, dont la\nconduite dangereuse est régulièrement génératrice d’accidents graves."
+    },
+    {
+     "tool": "rechercher_documents",
+     "args": {
+      "requete": "limite de vitesse autoroute Tunisie 110 km/h"
+     },
+     "status": "ok",
+     "content": "[France_Diplomatie_Tunisie.pdf, p. 11] (score 0.71)\nexiste une station de location. Les voitures à bandes bleues desservent les localités proches, celles à bandes rouges les longues distances.\nVoitures personnelles : la Tunisie compte 12 000 km de routes et 5 000 km de pistes. Le réseau routier est de bonne qualité. Toutefois, la\ncirculation y reste assez dangereuse en raison des nombreuses infractions au code de la route et du comportement imprudent des piétons.\n\n[Wikivoyage_Hammamet.pdf, p. 1] (score 0.64)\nsud, jusqu'à l'échangeur 6, Hamammet-\nNord/Nabeul.\nDe Sousse, suivre la route RN 1, vers le nord-\nouest, jusqu'à l'autoroute A 1 (échangeur 12,\nHammam-Sousse/Sidi Bou Ali). Prendre\nl'autoroute, dans la direction de Tunis (vers le\nnord). Sortir à l'échangeur 7, Hammamet.\nHammamet\nComprendre\nAller\n\n[France_Diplomatie_Tunisie.pdf, p. 5] (score 0.61)\nroutiers (autoroute).\nSur les routes en Tunisie, être particulièrement attentif aux autres usagers de la route, en particulier les piétons et les deux roues, dont la\nconduite dangereuse est régulièrement génératrice d’accidents graves.\n\n[Wikivoyage_Nabeul.pdf, p. 1] (score 0.59)\nNabeul\nالمدينة وسط\nInformations\nPays\nTunisie\nAltitude\n4 m\nPopulation\n73 128 hab. ()\nCode postal\n8000\nPréfixe\ntéléphonique\nFuseau horaire\nSite officiel (http://www.commune-nabe\nul.gov.tn/)\nAfrique > Afrique du Nord > Tunisie > Nabeul\nNabeul est une ville de Tunisie.\nLa manière la plus facile d'arriver à Nabeul depuis Tunis\nest de prendre le bus Confort direct (sans escale). C'est\nconfortable, rapide et pas cher (3 à 4 T$ (≈ 1,19 €) ). Il faut\n\n[France_Diplomatie_Tunisie.pdf, p. 11] (score 0.59)\ncirculation avec des tiers.\nLors de l’entrée d’un véhicule sur le territoire tunisien, un permis de circulation d’une durée de trois mois est délivré. Passé ce délai, il faut\nrégulariser le véhicule aux douanes tunisiennes.\nLes résidents doivent souscrire une assurance localement. Les touristes sont assurés pour trois mois si leur assurance couvre la Tunisie\n\n[France_Diplomatie_Tunisie.pdf, p. 11] (score 0.57)\nAnnuaire des représentations tunisiennes en France\nAccéder à l'annuaire\nInformations utiles\nDate de mise à jour le : 01 décembre 2026 Information toujours valable à la date du jour\nTransport\nInfrastructure routière\nAutobus : des sociétés de transport disposent de bus desservant les localités les plus reculées de la Tunisie.\nLocation : taxi collectif d’une capacité de 5 ou 6 personnes avec bagages, le véhicule ne part que lorsqu’il est plein. Dans chaque ville, il"
+    }
+   ],
+   "sources": [
+    {
+     "type": "document",
+     "ref": "France_Diplomatie_Tunisie.pdf, p. 11"
+    },
+    {
+     "type": "document",
+     "ref": "France_Diplomatie_Tunisie.pdf, p. 5"
+    },
+    {
+     "type": "document",
+     "ref": "Wikivoyage_Hammamet.pdf, p. 1"
+    },
+    {
+     "type": "document",
+     "ref": "Wikivoyage_Nabeul.pdf, p. 1"
+    }
+   ],
+   "date": "2026-12-29T12:50:38",
+   "score": {
+    "coverage": 0.0,
+    "success": false,
+    "refused": true,
+    "sources_ok": true
+   }
+  },
+  "D7|classic": {
+   "answer": "Information insuffisante dans le corpus",
+   "status": "insufficient",
+   "cited": [],
+   "invalid_citations": [],
+   "metrics": {
+    "llm_calls": 1,
+    "input_tokens": 1455,
+    "output_tokens": 90,
+    "total_tokens": 1545,
+    "wait_seconds": 0.0,
+    "steps": [
+     {
+      "step": "rag_classique",
+      "input_tokens": 1455,
+      "output_tokens": 90
+     }
+    ]
+   },
+   "latency_seconds": 0.64,
+   "wall_seconds": 0.64,
+   "observations": [
+    {
+     "tool": "rechercher_documents",
+     "status": "ok",
+     "args": {},
+     "content": "chaleur par les autochtones. Il est possible d'y dénicher de nombreux souvenirs et objets\ntraditionnels. On a une vue intéressante sur la ville à partir des remparts de la médina,\nclassée au patrimoine mondial de l'UNESCO en 1988, et depuis les toits des nombreux\ncafés. (dernière mise à jour : mars 2018)\nRibat (de la place Farhat Hached, longer la Grande Mosquée sur la droite).\n7 TND pour\nles étrangers, gratuit pour les Tunisiens ne résidant pas dans le pays. Le ribat est un\n\nÀ Sousse, on parle arabe, français et darija.\nSousse est une ville historique, où de nombreux sites valent la peine d’être vus. Dans l'Ouest de la ville, il\nest possible de visiter une partie des catacombes. Ces dernières forment un labyrinthe de 240 galeries\nsouterraines, s'étendant sur environ 6 km et contenant près de 15 000 sépultures.\nMédina (entrée place Farhat Hached).\nEntrée libre. La médina est entourée de\n\nGrande Jarre, Avenue Habib Bourguiba. Symbole de ce savoir-faire, ne ratez pas les\nmonuments locaux tels que la Grande Jarre près de la gare de train et du boulevard\nmenant à la mer. Ça sera aussi l'occasion de flâner sur cette avenue piétonne et prendre\nune délicieuse glace comme le font les nabeuliens pendant les nuits d'été. (dernière mise à jour :\nmars 2015)\nGrande Poterie aux Oranges (au centre-ville, non loin de Nabeul Centre et de l'Hôpital.).\n\ndans le sud de la péninsule du Cap Bon. La portion de la\nmer Méditerranée comprise entre la ville et Sousse est\nappelée le golfe d'Hammamet.\nHammamet est le plus ancien centre touristique du pays.\nDe nombreux hôtels de Tunis ont de magnifiques parcs,\nmais Hammamet se distingue par ses jardins luxuriants. Ici,\nle principe de base de l'urbanisme est que les maisons de ne\ndoivent pas être plus hautes qu'un cyprès. Cette règle est\nencore respectée, avec des immeubles à un seul étage.\n\nMédina (entrée place Farhat Hached).\nEntrée libre. La médina est entourée de\nremparts aux merlons arrondis et percés d'une meurtrière. À intervalles réguliers, des tours,\ncarrées et crénelées défendent la structure. Les souks sont un quartier typique, constitué\nd'un entrelacs de petites rues étroites, parfois voûtées. On y est accueilli avec beaucoup de\nchaleur par les autochtones. Il est possible d'y dénicher de nombreux souvenirs et objets\n\nl'époque romaine aux IIe et IIIe siècles et la seconde\nsous la dynastie aghlabide au IXe siècle.\nSousse, par son architecture et son urbanisme ainsi que\npar le caractère et le mode de vie de ses habitants,\nconstitue un musée vivant qui relate l'histoire des\ndifférentes civilisations qui se sont succédé.\nSousse\nComprendre\nHistoire"
+    }
+   ],
+   "sources": [],
+   "date": "2026-12-29T12:50:39",
+   "score": {
+    "coverage": 0.0,
+    "success": false,
+    "refused": true,
+    "sources_ok": false
+   }
+  },
+  "D7|agent_docs": {
+   "answer": "**Monuments fortifiés à visiter**\n\n- **Hammamet** – Aucun monument fortifié n’est mentionné dans les documents consultés. Les sources listent principalement des hôtels et des informations générales sur la ville, mais ne font pas état d’un ribat ou d’une kasbah à Hammamet.\n- **Sousse** – *Ribat de Sousse* (monastère fortifié carré avec remparts, tours carrées et ronde, emblème de la médina) [Wikivoyage_Sousse.pdf, p. 3]\n\nAinsi, parmi les deux villes, seul le ribat de Sousse est identifié comme monument fortifié visitable d’après les observations disponibles.",
+   "status": "ok",
+   "cited": [
+    "Wikivoyage_Sousse.pdf, p. 3"
+   ],
+   "invalid_citations": [],
+   "metrics": {
+    "llm_calls": 4,
+    "input_tokens": 7359,
+    "output_tokens": 688,
+    "total_tokens": 8047,
+    "wait_seconds": 56.3,
+    "steps": [
+     {
+      "step": "agent",
+      "input_tokens": 697,
+      "output_tokens": 43
+     },
+     {
+      "step": "agent",
+      "input_tokens": 1681,
+      "output_tokens": 58
+     },
+     {
+      "step": "agent",
+      "input_tokens": 2610,
+      "output_tokens": 202
+     },
+     {
+      "step": "reflection",
+      "input_tokens": 2371,
+      "output_tokens": 385
+     }
+    ]
+   },
+   "latency_seconds": 2.65,
+   "wall_seconds": 58.96,
+   "observations": [
+    {
+     "tool": "rechercher_documents",
+     "args": {
+      "requete": "monument fortifié à visiter à Hammamet"
+     },
+     "status": "ok",
+     "content": "[Wikivoyage_Hammamet.pdf, p. 3] (score 0.59)\nLe Royal Hammamet. Anciennement Occidental Hammamet. (dernière mise à jour : fév. 2018)\nHotel Iberostar Averroes, Hammamet-Yasmine. (dernière mise à jour : fév. 2018)\nHotel Park Plage, Avenue Koweit, Hammam Sousse 8050, ☎ +216 72 280 220 (tel:+216\n72280220). Un charmant bâtiment, entouré de palmiers. (dernière mise à jour : fév. 2018)\nGreen Golf (http://www.greengolf-hotel.com), Yasmine Hammamet (sur la route RN1,\n\n[Wikivoyage_Sousse.pdf, p. 6] (score 0.58)\nEl Jem - L'un des amphithéâtres romains les mieux préservés au monde.\nKairouan - Un important lieu de pèlerinage islamique avec la Grande Mosquée et la\nMosquée du barbier. La médina est à visiter ainsi que les Bassins des Aghlabides.\nTunis - La capitale de la Tunisie offre de multiples points d'intérêt : la médina, le musée du\nBardo, etc.\nRécupérée de \"https://fr.wikivoyage.org/w/index.php?title=Sousse&oldid=668192\"\nCommuniquer\nAux environs\n\n[Wikivoyage_Nabeul.pdf, p. 2] (score 0.57)\nGrande Jarre, Avenue Habib Bourguiba. Symbole de ce savoir-faire, ne ratez pas les\nmonuments locaux tels que la Grande Jarre près de la gare de train et du boulevard\nmenant à la mer. Ça sera aussi l'occasion de flâner sur cette avenue piétonne et prendre\nune délicieuse glace comme le font les nabeuliens pendant les nuits d'été. (dernière mise à jour :\nmars 2015)\nGrande Poterie aux Oranges (au centre-ville, non loin de Nabeul Centre et de l'Hôpital.).\n\n[Wikivoyage_Sousse.pdf, p. 3] (score 0.57)\n7 TND pour\nles étrangers, gratuit pour les Tunisiens ne résidant pas dans le pays. Le ribat est un\nmonastère fortifié. De plan carré, il est entouré de remparts en gros moellons de calcaire. À\nl'angle sud-est, une tour carrée est surmontée d'une haute tour ronde qui constitue un point\nde repère caractéristique dans la médina. Au-dessus de l'entrée, une autre tour carrée\nrenforce la structure. Elle est surmontée d'une construction cubique supportant une coupole\n\n[Wikivoyage_Hammamet.pdf, p. 1] (score 0.57)\ndans le sud de la péninsule du Cap Bon. La portion de la\nmer Méditerranée comprise entre la ville et Sousse est\nappelée le golfe d'Hammamet.\nHammamet est le plus ancien centre touristique du pays.\nDe nombreux hôtels de Tunis ont de magnifiques parcs,\nmais Hammamet se distingue par ses jardins luxuriants. Ici,\nle principe de base de l'urbanisme est que les maisons de ne\ndoivent pas être plus hautes qu'un cyprès. Cette règle est\nencore respectée, avec des immeubles à un seul étage.\n\n[Wikivoyage_Sousse.pdf, p. 3] (score 0.56)\nchaleur par les autochtones. Il est possible d'y dénicher de nombreux souvenirs et objets\ntraditionnels. On a une vue intéressante sur la ville à partir des remparts de la médina,\nclassée au patrimoine mondial de l'UNESCO en 1988, et depuis les toits des nombreux\ncafés. (dernière mise à jour : mars 2018)\nRibat (de la place Farhat Hached, longer la Grande Mosquée sur la droite).\n7 TND pour\nles étrangers, gratuit pour les Tunisiens ne résidant pas dans le pays. Le ribat est un"
+    },
+    {
+     "tool": "rechercher_documents",
+     "args": {
+      "requete": "ribat Hammamet monument fortifié"
+     },
+     "status": "ok",
+     "content": "[Wikivoyage_Sousse.pdf, p. 3] (score 0.56)\n7 TND pour\nles étrangers, gratuit pour les Tunisiens ne résidant pas dans le pays. Le ribat est un\nmonastère fortifié. De plan carré, il est entouré de remparts en gros moellons de calcaire. À\nl'angle sud-est, une tour carrée est surmontée d'une haute tour ronde qui constitue un point\nde repère caractéristique dans la médina. Au-dessus de l'entrée, une autre tour carrée\nrenforce la structure. Elle est surmontée d'une construction cubique supportant une coupole\n\n[Wikivoyage_Hammamet.pdf, p. 3] (score 0.56)\nLe Royal Hammamet. Anciennement Occidental Hammamet. (dernière mise à jour : fév. 2018)\nHotel Iberostar Averroes, Hammamet-Yasmine. (dernière mise à jour : fév. 2018)\nHotel Park Plage, Avenue Koweit, Hammam Sousse 8050, ☎ +216 72 280 220 (tel:+216\n72280220). Un charmant bâtiment, entouré de palmiers. (dernière mise à jour : fév. 2018)\nGreen Golf (http://www.greengolf-hotel.com), Yasmine Hammamet (sur la route RN1,\n\n[Wikivoyage_Hammamet.pdf, p. 1] (score 0.52)\ndans le sud de la péninsule du Cap Bon. La portion de la\nmer Méditerranée comprise entre la ville et Sousse est\nappelée le golfe d'Hammamet.\nHammamet est le plus ancien centre touristique du pays.\nDe nombreux hôtels de Tunis ont de magnifiques parcs,\nmais Hammamet se distingue par ses jardins luxuriants. Ici,\nle principe de base de l'urbanisme est que les maisons de ne\ndoivent pas être plus hautes qu'un cyprès. Cette règle est\nencore respectée, avec des immeubles à un seul étage.\n\n[Wikivoyage_Sousse.pdf, p. 4] (score 0.50)\nune inscription coufique en bas-relief. Une autre, inscrite dans un cartouche rectangulaire,\ndomine l'entrée de la salle de prière. Dans celle-ci, ne peuvent pénétrer que les visiteurs qui\nont le type arabe. Elle présente des arcs en plein cintre, soutenus par des piliers en\nmaçonnerie et, par endroits, des colonnes cylindriques en marbre blanc, munies de\nchapiteaux corinthiens. Le sol, le bas des murs et celui des colonnes est recouvert de\n\n[Wikivoyage_Nabeul.pdf, p. 2] (score 0.49)\nGrande Jarre, Avenue Habib Bourguiba. Symbole de ce savoir-faire, ne ratez pas les\nmonuments locaux tels que la Grande Jarre près de la gare de train et du boulevard\nmenant à la mer. Ça sera aussi l'occasion de flâner sur cette avenue piétonne et prendre\nune délicieuse glace comme le font les nabeuliens pendant les nuits d'été. (dernière mise à jour :\nmars 2015)\nGrande Poterie aux Oranges (au centre-ville, non loin de Nabeul Centre et de l'Hôpital.).\n\n[Wikivoyage_Sousse.pdf, p. 3] (score 0.48)\nchaleur par les autochtones. Il est possible d'y dénicher de nombreux souvenirs et objets\ntraditionnels. On a une vue intéressante sur la ville à partir des remparts de la médina,\nclassée au patrimoine mondial de l'UNESCO en 1988, et depuis les toits des nombreux\ncafés. (dernière mise à jour : mars 2018)\nRibat (de la place Farhat Hached, longer la Grande Mosquée sur la droite).\n7 TND pour\nles étrangers, gratuit pour les Tunisiens ne résidant pas dans le pays. Le ribat est un"
+    }
+   ],
+   "sources": [
+    {
+     "type": "document",
+     "ref": "Wikivoyage_Hammamet.pdf, p. 3"
+    },
+    {
+     "type": "document",
+     "ref": "Wikivoyage_Sousse.pdf, p. 6"
+    },
+    {
+     "type": "document",
+     "ref": "Wikivoyage_Nabeul.pdf, p. 2"
+    },
+    {
+     "type": "document",
+     "ref": "Wikivoyage_Sousse.pdf, p. 3"
+    },
+    {
+     "type": "document",
+     "ref": "Wikivoyage_Hammamet.pdf, p. 1"
+    },
+    {
+     "type": "document",
+     "ref": "Wikivoyage_Sousse.pdf, p. 4"
+    }
+   ],
+   "date": "2026-12-29T12:51:38",
+   "score": {
+    "coverage": 0.5,
+    "success": false,
+    "refused": false,
+    "sources_ok": true
+   }
+  },
+  "D8|classic": {
+   "answer": "Information insuffisante dans le corpus",
+   "status": "insufficient",
+   "cited": [],
+   "invalid_citations": [],
+   "metrics": {
+    "llm_calls": 1,
+    "input_tokens": 1364,
+    "output_tokens": 29,
+    "total_tokens": 1393,
+    "wait_seconds": 12.1,
+    "steps": [
+     {
+      "step": "rag_classique",
+      "input_tokens": 1364,
+      "output_tokens": 29
+     }
+    ]
+   },
+   "latency_seconds": 0.26,
+   "wall_seconds": 12.36,
+   "observations": [
+    {
+     "tool": "rechercher_documents",
+     "status": "ok",
+     "args": {},
+     "content": "Château du port.\nAutour de 3 € pour les adultes.\nOuvert aux visiteurs pendant la\njournée. Château du xvie siècle. Plusieurs panneaux d'information, dans différentes langues,\ndont l'allemand, donnent un aperçu de l'histoire de la ville. (dernière mise à jour : mars 2018)\nPlage. (dernière mise à jour : fév. 2018)\nCentre culturel international (Dar Sébastien), Avenue des nations unies.\n3 € . (dernière\nmise à jour : mars 2018)\n\nÀ Sousse, on parle arabe, français et darija.\nSousse est une ville historique, où de nombreux sites valent la peine d’être vus. Dans l'Ouest de la ville, il\nest possible de visiter une partie des catacombes. Ces dernières forment un labyrinthe de 240 galeries\nsouterraines, s'étendant sur environ 6 km et contenant près de 15 000 sépultures.\nMédina (entrée place Farhat Hached).\nEntrée libre. La médina est entourée de\n\nMusée archéologique, Rue Abou Kacem Echabi (dans la kasbah).\nEntrée payante.\nCréé en 1951, le musée archéologique présente une imposante collection de mosaïques, la\nseconde après celle du musée du Bardo. (dernière mise à jour : mars 2018)\nLes catacombes (http://archeologiechretienne.ive.org/?p=585) (en dehors de la\nmédina). Elles datent du 1er siècle après J.C. et s'étendent sur 5 km avec de nombreuses\n\ngénéral de France en Tunisie.\nAnnuaire des représentations tunisiennes en France\nAccéder à l'annuaire\nEntrée / séjour\nDate de mise à jour le : 01 décembre 2026 Information toujours valable à la date du jour\nFormalités d’entrée\nVisas et documents de voyage\nRessortissants uniquement français\n\ndistributeurs de billets sont disponibles dans la plupart des agglomérations (vérifiez avec votre banque votre plafond hebdomadaire de\nretrait et/ou de dépenses).\nles cartes de crédit internationales, acceptées dans la plupart des hôtels et centres touristiques mais rarement dans les magasins et\npetits restaurants.\nInformations pratiques\nConsultez l'ensemble des fiches pratiques.\nAnnuaire des représentations tunisiennes en France\nAccéder à l'annuaire\nVoyages d'affaires\n\nl'époque romaine aux IIe et IIIe siècles et la seconde\nsous la dynastie aghlabide au IXe siècle.\nSousse, par son architecture et son urbanisme ainsi que\npar le caractère et le mode de vie de ses habitants,\nconstitue un musée vivant qui relate l'histoire des\ndifférentes civilisations qui se sont succédé.\nSousse\nComprendre\nHistoire"
+    }
+   ],
+   "sources": [],
+   "date": "2026-12-29T12:51:50",
+   "score": {
+    "coverage": 1.0,
+    "success": true,
+    "refused": true,
+    "sources_ok": true
+   }
+  },
+  "D8|agent_docs": {
+   "answer": "Hors périmètre : Le musée du Louvre se trouve en France, pas en Tunisie.",
+   "status": "out_of_scope",
+   "cited": [],
+   "invalid_citations": [],
+   "metrics": {
+    "llm_calls": 1,
+    "input_tokens": 689,
+    "output_tokens": 71,
+    "total_tokens": 760,
+    "wait_seconds": 4.1,
+    "steps": [
+     {
+      "step": "agent",
+      "input_tokens": 689,
+      "output_tokens": 71
+     }
+    ]
+   },
+   "latency_seconds": 0.43,
+   "wall_seconds": 4.52,
+   "observations": [],
+   "sources": [],
+   "date": "2026-12-29T12:51:54",
+   "score": {
+    "coverage": 1.0,
+    "success": true,
+    "refused": true,
+    "sources_ok": true
+   }
+  }
+ }
+}

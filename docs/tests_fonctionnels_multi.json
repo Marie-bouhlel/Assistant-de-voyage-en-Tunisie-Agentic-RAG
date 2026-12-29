@@ -1,0 +1,62 @@
+{
+ "T1": {
+  "goal": "Source documents seule",
+  "turns": [
+   "Qu'est-ce que le ribat de Sousse ?"
+  ],
+  "answer": "Le ribat de Sousse est un monastère fortifié situé dans la médina de la ville [Wikivoyage_Sousse.pdf, p. 3].\n\nVoici les caractéristiques principales de ce monument :\n* **Architecture** : Il est de plan carré et entouré de remparts en gros moellons de calcaire [Wikivoyage_Sousse.pdf, p. 3].\n* **Tours** : À l'angle sud-est, une tour carrée est surmontée d'une haute tour ronde, qui sert de point de repère caractéristique dans la médina. Au-dessus de l'entrée, une autre tour carrée renforce la structure et est surmontée d'une construction cubique supportant une coupole [Wikivoyage_Sousse.pdf, p. 3].\n* **Intérieur** : La salle de prière présente des arcs en plein cintre soutenus par des piliers en maçonnerie et des colonnes cylindriques en marbre blanc avec des chapiteaux corinthiens. Le sol et le bas des murs sont recouverts de matériaux spécifiques (le texte est coupé mais mentionne le revêtement) [Wikivoyage_Sousse.pdf, p. 4].\n* **Inscriptions** : On y trouve une inscription coufique en bas-relief et une autre dans un cartouche rectangulaire dominant l'entrée de la salle de prière [Wikivoyage_Sousse.pdf, p. 4].\n* **Accès** : L'entrée est payante pour les étrangers (7 TND) et gratuite pour les Tunisiens ne résidant pas dans le pays [Wikivoyage_Sousse.pdf, p. 3].\n\nHistoriquement, le ribat fait partie du riche patrimoine culturel de Sousse, qui a été occupée par différentes civilisations (Phéniciens, Romains, Aghlabides) [Wikivoyage_Sousse.pdf, p. 1].",
+  "status": "ok",
+  "passed": true,
+  "model": "qwen/qwen3.8-27b",
+  "date": "2026-12-29T21:57:07",
+  "actions": [
+   "Garde-fou d'entrée : Demande acceptée",
+   "Orchestrateur : Plan : Agent Documents",
+   "Orchestrateur : → Agent Documents : Chercher dans les guides PDF une description du ribat de Sousse : définition, histoire, rôle, caractéristiques architecturales et intérêt touristique.",
+   "Agent Documents : Appel de rechercher_documents",
+   "Vérificateur : Verdict : chercher — Les observations fournies ne contiennent aucune information spécifique sur le 'ribat de Sousse' (ni définition, ni histoire, ni localisation précise), seulement des généralités sur la ville de Sousse et ses autres sites (médina, catacombes).",
+   "Orchestrateur : Plan : Agent Documents",
+   "Orchestrateur : → Agent Documents : Chercher spécifiquement 'ribat de Sousse' ou 'Ribat de Sousse histoire' dans le corpus pour obtenir des détails sur ce monument.",
+   "Agent Documents : Appel de rechercher_documents",
+   "Vérificateur : Verdict : ok"
+  ],
+  "sources": [
+   "Wikivoyage_Sousse.pdf, p. 1",
+   "Wikivoyage_Sousse.pdf, p. 3",
+   "Wikivoyage_Sousse.pdf, p. 4"
+  ],
+  "metrics": {
+   "llm_calls": 8,
+   "input_tokens": 8918,
+   "output_tokens": 867
+  },
+  "latency_seconds": 26.93
+ },
+ "T2": {
+  "goal": "Source SQL seule (jointure et agrégat)",
+  "turns": [
+   "Combien d'hébergements le catalogue propose-t-il par destination ?"
+  ],
+  "answer": "Le catalogue propose le nombre d'hébergements suivant par destination :\n\n* **Hammamet** : 4\n* **Sousse** : 4\n* **Nabeul** : 3\n* **Port El Kantaoui** : 2\n* **El Haouaria** : 1\n* **Kélibia** : 1\n\n[SQL1]\n\n*Note : Ces données proviennent du catalogue SQL de démonstration.*",
+  "status": "ok",
+  "passed": true,
+  "model": "qwen/qwen3.8-27b",
+  "date": "2026-12-29T21:57:25",
+  "actions": [
+   "Garde-fou d'entrée : Demande acceptée",
+   "Orchestrateur : Plan : Agent SQL",
+   "Orchestrateur : → Agent SQL : Compter le nombre d'hébergements disponibles dans le catalogue, groupés par destination (ville/région). Retourner une liste de paires destination -> nombre d'hébergements, ainsi que le total global.",
+   "Agent SQL : Appel de interroger_base_sql",
+   "Vérificateur : Verdict : ok"
+  ],
+  "sources": [
+   "SQL1"
+  ],
+  "metrics": {
+   "llm_calls": 4,
+   "input_tokens": 2210,
+   "output_tokens": 321
+  },
+  "latency_seconds": 1.92
+ }
+}

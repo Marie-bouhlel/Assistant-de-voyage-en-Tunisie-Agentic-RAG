@@ -1,0 +1,17 @@
+id,system,category,complex,couverture,succes,exactitude,pertinence,hallucination,citations_inventees,latence_s,tokens_entree,tokens_sortie,appels_llm
+D1,classic,documents,False,1.0,1.0,,,,0,10.92,1388,184,1
+D1,agent_docs,documents,False,1.0,1.0,,,,0,1.36,3482,304,3
+D2,classic,documents,False,1.0,1.0,,,,0,0.67,1519,123,1
+D2,agent_docs,documents,False,1.0,1.0,,,,0,1.41,3629,211,3
+D3,classic,documents,False,1.0,1.0,,,,0,0.75,1413,190,1
+D3,agent_docs,documents,False,1.0,1.0,,,,0,1.43,3247,253,3
+D4,classic,documents,False,1.0,1.0,,,,0,0.69,1515,153,1
+D4,agent_docs,documents,False,1.0,1.0,,,,0,1.51,3751,660,3
+D5,classic,documents,False,0.0,0.0,,,,0,0.31,1167,32,1
+D5,agent_docs,documents,False,1.0,1.0,,,,0,2.82,10171,418,5
+D6,classic,documents,False,1.0,1.0,,,,0,0.71,1299,166,1
+D6,agent_docs,documents,False,0.0,0.0,,,,0,3.39,19810,596,8
+D7,classic,documents,True,0.0,0.0,,,,0,0.64,1455,90,1
+D7,agent_docs,documents,True,0.5,0.0,,,,0,2.65,7359,688,4
+D8,classic,hors_corpus,False,1.0,1.0,,,,0,0.26,1364,29,1
+D8,agent_docs,hors_corpus,False,1.0,1.0,,,,0,0.43,689,71,1
