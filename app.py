@@ -1,10 +1,10 @@
-﻿"""Interface Streamlit pour l'assistant touristique RAG (Tunisie / Hammamet / Nabeul / Cap Bon)."""
+"""Interface Streamlit de l'assistant de voyage Agentic RAG (Tunisie)."""
 
-import json
-import re
 import sys
+import uuid
 from pathlib import Path
 
+import pandas as pd
 import streamlit as st
 
 # Permet l'import de `src` quelle que soit la façon dont Streamlit est lancé
@@ -12,205 +12,217 @@ ROOT_DIR = Path(__file__).resolve().parent
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
-from src.config import (
-    CHROMA_DIR,
-    DEFAULT_TOP_K,
-    EMBEDDING_MODEL_NAME,
-    LLM_MODEL_NAME,
-    SCORE_THRESHOLD,
-)
-from src.generator import generate_answer
-from src.indexer import build_index
+from langgraph.checkpoint.memory import MemorySaver
+
+from database.build_db import build_database
+from src import sql_db
+from src.assistant import Assistant
+from src.config import (AGENT_TOP_K, CHROMA_DIR, EMBEDDING_MODEL_NAME, LLM_MODEL_NAME, SCORE_THRESHOLD,
+                        SQL_DB_PATH)
 from src.image_search import find_destination_image
-from src.retriever import retrieve
-
-st.set_page_config(
-    page_title="Votre guide de voyage en Tunisie",
-    layout="wide",
-)
-
-st.title("Votre guide de voyage en Tunisie")
-st.markdown(
-    "Bienvenue ! Posez vos questions sur **Hammamet, Nabeul, Sousse et le Cap Bon**. "
-    "Je peux vous renseigner sur les lieux à visiter, les activités, les transports, "
-    "les hébergements, les formalités et les conseils pratiques."
-)
-st.caption("Exemples : \u00ab Que visiter \u00e0 Sousse ? \u00bb, \u00ab Comment aller de Nabeul \u00e0 Hammamet ? \u00bb ou \u00ab Quelles formalit\u00e9s pour voyager en Tunisie ? \u00bb")
-
-if "messages" not in st.session_state:
-    st.session_state.messages = []
-
-# Barre latérale : paramètres et mode diagnostic
-with st.sidebar:
-    st.header("Réglages avancés")
-    diagnostic_mode = st.checkbox(
-        "Mode diagnostic (chunks Top-k, scores et sources)",
-        value=False,
-    )
-    top_k = st.slider("Nombre de passages récupérés (Top-k)", min_value=1, max_value=15, value=DEFAULT_TOP_K)
-    score_threshold = st.slider(
-        "Seuil minimal de similarité cosinus",
-        min_value=0.0,
-        max_value=0.9,
-        value=SCORE_THRESHOLD,
-        step=0.05,
-    )
-
-    st.divider()
-    st.subheader("Base vectorielle")
-    index_exists = CHROMA_DIR.exists() and any(CHROMA_DIR.iterdir())
-    if index_exists:
-        st.success("Index ChromaDB prêt.")
-    else:
-        st.warning("Index ChromaDB absent. Lancez l'ingestion ci-dessous.")
-
-    if st.button("Reconstruire l'index (Ingestion)", use_container_width=True):
-        with st.spinner("Chargement, découpage et indexation des PDF..."):
-            stats = build_index(reset=True)
-        st.success(
-            f"Index reconstruit : {stats['num_vectors']} vecteurs "
-            f"(dimension {stats['dimension']})."
-        )
-
-    if st.button("Effacer l'historique de conversation", use_container_width=True):
-        st.session_state.messages = []
-        st.rerun()
-
-    st.divider()
-    st.markdown(
-        f"**Modèle d'embedding :** `{EMBEDDING_MODEL_NAME.split('/')[-1]}`  \n"
-        f"**LLM (Groq) :** `{LLM_MODEL_NAME}`"
-    )
-
 
 SOURCE_LINKS = {
-    "France_Diplomatie_Tunisie.pdf": ("Conseils aux voyageurs â€” Tunisie (France Diplomatie)", "https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/conseils-par-pays-destination/tunisie/"),
+    "France_Diplomatie_Tunisie.pdf": ("Conseils aux voyageurs — Tunisie (France Diplomatie)", "https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/conseils-par-pays-destination/tunisie/"),
     "Wikivoyage_Hammamet.pdf": ("Guide de Hammamet (Wikivoyage)", "https://fr.wikivoyage.org/wiki/Hammamet"),
     "Wikivoyage_Nabeul.pdf": ("Guide de Nabeul (Wikivoyage)", "https://fr.wikivoyage.org/wiki/Nabeul"),
     "Wikivoyage_Sousse.pdf": ("Guide de Sousse (Wikivoyage)", "https://fr.wikivoyage.org/wiki/Sousse"),
 }
+ARCHITECTURES = {"Single-Agent": "single", "Multi-Agent": "multi", "RAG classique": "classic"}
+ICONS = {"guardrail": "🛡️", "decision": "🧭", "delegation": "📨", "action": "🔧", "observation": "👁️",
+         "reformulation": "🔁", "reflection": "🔎", "synthesis": "✍️", "limit": "⏱️", "error": "⚠️", "final": "✅"}
+EXAMPLES = [
+    "Quelles formalités pour un Français qui visite la Tunisie ?",
+    "Quel est l'hébergement le moins cher du catalogue ?",
+    "Que visiter à Sousse, et combien coûtent les activités culturelles du catalogue ?",
+    "Quelle est la météo actuelle à Hammamet ?",
+    "Budget pour 2 personnes, 3 nuits à Dar El Yasmine avec la visite de la kasbah ?",
+]
+
+st.set_page_config(page_title="Votre guide de voyage en Tunisie", page_icon="🧭", layout="wide")
+
+state = st.session_state
+state.setdefault("messages", [])
+state.setdefault("thread_id", uuid.uuid4().hex)
+state.setdefault("checkpointer", MemorySaver())
+state.setdefault("assistants", {})
+
+if not Path(SQL_DB_PATH).exists():
+    build_database(Path(SQL_DB_PATH))
+
+# ---------------------------------------------------------------- Barre latérale
+with st.sidebar:
+    page = st.radio("Navigation", ["Conversation", "Base de données", "Évaluation", "Architecture"])
+    st.divider()
+    st.header("Réglages")
+    architecture = ARCHITECTURES[st.radio("Architecture", list(ARCHITECTURES), key="architecture")]
+    agentic = architecture != "classic"
+    st.caption("Sources autorisées")
+    sources = ["documents"] if st.checkbox("Documents PDF", value=True) else []
+    sources += ["sql"] if st.checkbox("Base SQL", value=True, disabled=not agentic) and agentic else []
+    sources += ["web"] if st.checkbox("Recherche Web", value=True, disabled=not agentic) and agentic else []
+    planner = st.checkbox("Agent Budget", value=True, disabled=not agentic)
+    reflection = st.checkbox("Reflection (vérification)", value=True, disabled=not agentic)
+    with st.expander("Réglages avancés"):
+        diagnostic = st.checkbox("Mode diagnostic (passages et scores)", value=False)
+        top_k = st.slider("Passages récupérés (Top-k)", 1, 15, AGENT_TOP_K)
+        threshold = st.slider("Seuil de similarité cosinus", 0.0, 0.9, SCORE_THRESHOLD, 0.05)
+        if st.button("Reconstruire l'index vectoriel", use_container_width=True):
+            from src.indexer import build_index
+
+            with st.spinner("Indexation des PDF..."):
+                stats = build_index(reset=True)
+            st.success(f"{stats['num_vectors']} vecteurs indexés.")
+    if st.button("Nouvelle conversation", use_container_width=True):
+        state.messages = []
+        state.thread_id = uuid.uuid4().hex
+        state.assistants = {}
+        st.rerun()
+    if not (CHROMA_DIR.exists() and any(CHROMA_DIR.iterdir())):
+        st.warning("Index vectoriel absent : reconstruisez-le dans les réglages avancés.")
+    st.caption(f"LLM : `{LLM_MODEL_NAME}`\n\nEmbeddings : `{EMBEDDING_MODEL_NAME.split('/')[-1]}`")
 
 
-def _render_followup_buttons(msg: dict, message_index: int, total_messages: int) -> None:
-    """Affiche les questions proposées comme boutons cliquables sous le dernier échange."""
-    suggestions = msg.get("suggestions") or []
-    if not suggestions or message_index != total_messages - 1:
+def get_assistant() -> Assistant:
+    """Un assistant par configuration ; la mémoire (checkpointer) est partagée."""
+    key = (architecture, tuple(sources), planner, reflection, top_k, threshold)
+    if key not in state.assistants:
+        state.assistants[key] = Assistant(
+            architecture, sources=tuple(sources), planner=planner, reflection=reflection,
+            top_k=top_k, score_threshold=threshold, checkpointer=state.checkpointer)
+    return state.assistants[key]
+
+
+def render_sources(result: dict) -> None:
+    used = [s for s in result["sources"] if s["ref"] in result["cited"]] or result["sources"]
+    if not used:
         return
-    st.caption("Questions suggérées")
-    buttons = st.columns(len(suggestions))
-    for index, suggestion in enumerate(suggestions):
-        if buttons[index].button(suggestion, key=f"followup-{message_index}-{index}"):
-            st.session_state.pending_question = suggestion
-            st.rerun()
+    with st.expander(f"Sources ({len(used)})"):
+        for source in used:
+            if source["type"] == "document":
+                title, url = SOURCE_LINKS.get(source["file"], (source["file"], None))
+                label = f"[{title}]({url})" if url else title
+                st.markdown(f"📄 **[{source['ref']}]** — {label}")
+            elif source["type"] == "sql":
+                st.markdown(f"🗄️ **[{source['ref']}]** — catalogue de démonstration")
+                st.code(source["query"], language="sql")
+                st.dataframe(pd.DataFrame(source["rows"], columns=source["columns"]), hide_index=True)
+            elif source["type"] == "web":
+                st.markdown(f"🌐 **[{source['ref']}]** — [{source['title']}]({source['url']})")
+            else:
+                st.markdown(f"🧮 **[{source['ref']}]** — calcul de budget")
+                st.json(source["result"])
 
 
-def _parse_followups(answer: str) -> tuple[str, list[str]]:
-    """Retire le marqueur interne et renvoie les suggestions à afficher."""
-    match = re.search(r"<!--SUGGESTIONS:(\[.*?\])-->", answer, flags=re.DOTALL)
-    if not match:
-        return answer.strip(), []
-    try:
-        suggestions = json.loads(match.group(1))
-    except json.JSONDecodeError:
-        suggestions = []
-    suggestions = [item.strip() for item in suggestions if isinstance(item, str) and item.strip()][:2]
-    clean_answer = (answer[:match.start()] + answer[match.end():]).strip()
-    if clean_answer.lower().startswith("information insuffisante dans le corpus"):
-        suggestions = []
-    return clean_answer, suggestions
+def render_answer(message: dict, index: int) -> None:
+    result = message["result"]
+    if result["status"] in ("error", "blocked"):
+        st.warning(result["answer"])
+    else:
+        st.markdown(result["answer"])
+    image = message.get("image")
+    if image:
+        st.image(image["url"], width=480,
+                 caption=f"{image['title']} · {image['author']} · {image['license']} · Wikimedia Commons")
+        st.markdown(f"[Conditions de réutilisation sur Wikimedia Commons]({image['page_url']})")
+    render_sources(result)
+    metrics = result["metrics"]
+    with st.expander("Trace de l'agent (actions, observations, vérification)"):
+        for event in result["trace"]:
+            st.markdown(f"{ICONS.get(event['kind'], '•')} `{event['t']:>6.2f}s` **{event['actor']}**")
+            st.text(event["message"])
+            if event.get("args"):
+                st.json(event["args"], expanded=False)
+        st.caption(f"Identifiant de trace : {result['trace_id']} (journal dans logs/)")
+    if diagnostic:
+        with st.expander("Diagnostic — passages récupérés"):
+            for source in result["sources"]:
+                if source["type"] == "document":
+                    st.markdown(f"**{source['ref']}** — score `{source['score']:.4f}`")
+                    st.text(source["text"])
+    st.caption(f"{result['latency_seconds']:.1f} s · {metrics['llm_calls']} appel(s) LLM · "
+               f"{metrics['input_tokens']} tokens en entrée, {metrics['output_tokens']} en sortie"
+               + (f" · {metrics['wait_seconds']:.0f} s d'attente de quota" if metrics["wait_seconds"] else ""))
+    if index == len(state.messages) - 1 and result["suggestions"]:
+        columns = st.columns(len(result["suggestions"]))
+        for position, suggestion in enumerate(result["suggestions"]):
+            if columns[position].button(suggestion, key=f"followup-{index}-{position}"):
+                state.pending_question = suggestion
+                st.rerun()
 
 
-def _render_sources_and_diagnostics(msg: dict, show_diagnostics: bool, message_index: int = 0) -> None:
-    """Affiche les sources citées et, si activé, le mode diagnostic pour un message."""
-    sources = msg.get("sources") or []
-    if sources:
-        with st.expander("Sources et liens", expanded=True):
-            st.caption("Documents utilisés pour préparer cette réponse.")
-            for src in sources:
-                title, url = SOURCE_LINKS.get(src["source"], (src["source"], "https://www.google.com/search?q=" + src["source"]))
-                st.markdown(f"**{title}** · Passage du PDF : page **{src['page']}**")
-                st.link_button("Ouvrir la source en ligne", url, key=f"source-{message_index}-{src['source']}-{src['page']}")
-
-    chunks = msg.get("chunks") or []
-    if show_diagnostics and chunks:
-        with st.expander("🔍 Mode diagnostic — Chunks Top-k récupérés", expanded=True):
-            for idx, chunk in enumerate(chunks, start=1):
-                st.markdown(
-                    f"**#{idx}** | `{chunk['source']}` (p. {chunk['page']}) | "
-                    f"Score cosinus : `{chunk['score']:.4f}` | ID : `{chunk['chunk_id']}`"
-                )
-                st.text(chunk["text"])
-                if idx < len(chunks):
-                    st.divider()
-
-
-# Affichage de l'historique conservé dans st.session_state
-for message_index, message in enumerate(st.session_state.messages):
-    with st.chat_message(message["role"]):
-        st.markdown(message["content"])
-        if message["role"] == "assistant":
-            image = message.get("image")
-            if image:
-                st.image(image["url"], caption=f"{image['title']} · {image['author']} · {image['license']} · Wikimedia Commons")
-                st.markdown(f"[Voir la fiche et les conditions de réutilisation sur Wikimedia Commons]({image['page_url']})")
-            _render_sources_and_diagnostics(message, diagnostic_mode, message_index)
-            _render_followup_buttons(message, message_index, len(st.session_state.messages))
-
-typed_question = st.chat_input("Posez une question sur les visites, les transports ou votre séjour...")
-question = st.session_state.pop("pending_question", None) or typed_question
-if question:
-    st.session_state.messages.append({"role": "user", "content": question})
+def answer_question(question: str) -> None:
+    state.messages.append({"role": "user", "content": question})
     with st.chat_message("user"):
         st.markdown(question)
-
     with st.chat_message("assistant"):
-        try:
-            # Garder assez d'échanges pour interpréter les questions de suivi.
-            conversation_history = st.session_state.messages[:-1][-8:]
-            retrieval_query = "\n".join(
-                [item["content"] for item in conversation_history if item["role"] == "user"][-2:]
-                + [question]
-            )
-            with st.spinner("Recherche documentaire et génération de la réponse..."):
-                retrieved_chunks = retrieve(retrieval_query, k=top_k)
-                result = generate_answer(
-                    question=question,
-                    chunks=retrieved_chunks,
-                    k=top_k,
-                    score_threshold=score_threshold,
-                    history=conversation_history,
-                )
+        if not sources:
+            st.error("Activez au moins une source dans la barre latérale.")
+            return
+        with st.status("Recherche en cours...", expanded=True) as status:
+            def on_event(event):
+                if event["kind"] in ("decision", "delegation", "action", "reformulation", "reflection", "limit"):
+                    status.write(f"{ICONS[event['kind']]} {event['actor']} — {event['message'][:160]}")
 
-            answer_text, followup_suggestions = _parse_followups(result["answer"])
-            image = None
-            if not answer_text.lower().startswith("information insuffisante dans le corpus"):
-                image = find_destination_image(retrieval_query)
-            st.markdown(answer_text)
-            if image:
-                st.image(image["url"], caption=f"{image['title']} · {image['author']} · {image['license']} · Wikimedia Commons")
-                st.markdown(f"[Voir la fiche et les conditions de réutilisation sur Wikimedia Commons]({image['page_url']})")
+            result = get_assistant().ask(question, thread_id=state.thread_id, on_event=on_event)
+            status.update(label="Terminé", state="complete", expanded=False)
+        image = None
+        if result["status"] == "ok":
+            image = find_destination_image(question)
+        state.messages.append({"role": "assistant", "content": result["answer"], "result": result,
+                               "image": image})
+    st.rerun()
 
-            assistant_record = {
-                "role": "assistant",
-                "content": answer_text,
-                "sources": result["sources"],
-                "chunks": result["chunks"],
-                "suggestions": followup_suggestions,
-                "image": image,
-            }
-            _render_sources_and_diagnostics(assistant_record, diagnostic_mode, len(st.session_state.messages))
-            st.session_state.messages.append(assistant_record)
-            _render_followup_buttons(assistant_record, len(st.session_state.messages) - 1, len(st.session_state.messages))
 
-        except Exception as exc:
-            error_msg = f"Erreur lors du traitement : {exc}"
-            st.error(error_msg)
-            st.session_state.messages.append(
-                {
-                    "role": "assistant",
-                    "content": error_msg,
-                    "sources": [],
-                    "chunks": [],
-                }
-            )
+# ---------------------------------------------------------------- Pages
+if page == "Conversation":
+    st.title("Votre guide de voyage en Tunisie")
+    st.markdown("Posez vos questions sur **Hammamet, Nabeul, Sousse et le Cap Bon** : visites, formalités, "
+                "transports, hébergements, budget, informations d'actualité.")
+    if not state.messages:
+        for position, example in enumerate(EXAMPLES):
+            if st.button(example, key=f"example-{position}"):
+                state.pending_question = example
+                st.rerun()
+    for index, message in enumerate(state.messages):
+        with st.chat_message(message["role"]):
+            if message["role"] == "user":
+                st.markdown(message["content"])
+            else:
+                render_answer(message, index)
+    typed = st.chat_input("Posez une question sur votre séjour...", max_chars=1000)
+    question = state.pop("pending_question", None) or typed
+    if question:
+        answer_question(question)
 
+elif page == "Base de données":
+    st.title("Catalogue relationnel")
+    st.info("Données de démonstration : hébergements fictifs, tarifs indicatifs. Accès en lecture seule.")
+    st.graphviz_chart('digraph { rankdir=LR; node [shape=box]; hebergements -> destinations '
+                      '[label="destination_id"]; activites -> destinations [label="destination_id"]; }')
+    for table in ("destinations", "hebergements", "activites"):
+        data = sql_db.table_preview(table)
+        st.subheader(table)
+        st.dataframe(pd.DataFrame(data["rows"], columns=data["columns"]), hide_index=True, use_container_width=True)
+
+elif page == "Évaluation":
+    st.title("RAG classique vs Agentic RAG")
+    results = ROOT_DIR / "evaluation" / "results"
+    report = results / "benchmark.md"
+    if not report.exists():
+        st.info("Aucun résultat. Lancez `python evaluation/run_benchmark.py` puis `python evaluation/report.py`.")
+    else:
+        st.markdown(report.read_text(encoding="utf-8"))
+        charts = [results / f"{n}.png" for n in ("docs_reussite", "reussite", "latence", "tokens", "appels", "par_categorie")]
+        for chart in charts:
+            if chart.exists():
+                st.image(str(chart), width=720)
+
+else:
+    st.title("Architectures LangGraph")
+    st.caption("Diagrammes générés à partir des graphes réellement exécutés.")
+    for label, name in (("Single-Agent", "single"), ("Multi-Agent", "multi")):
+        st.subheader(label)
+        graph = Assistant(name, save_traces=False).graph.get_graph()
+        lines = ["digraph { node [shape=box, style=rounded];"]
+        lines += [f'"{e.source}" -> "{e.target}"{" [style=dashed]" if e.conditional else ""};' for e in graph.edges]
+        st.graphviz_chart("\n".join(lines) + "}")
