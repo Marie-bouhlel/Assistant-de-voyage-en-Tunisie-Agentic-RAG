@@ -84,4 +84,4 @@ python -m pytest
 ```
 
 Les résultats détaillés et la comparaison des trois modes sont dans le
-[rapport technique](rapport/rapport.md).
+[tableau comparatif](evaluation/results/benchmark.md).
